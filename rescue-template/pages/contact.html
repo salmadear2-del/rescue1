@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RescueHeart | Sign Up</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+<header class="main-header">
+    <div class="header-inner-centered">
+        <div class="header-middle-content">
+            <a href="index.html" class="logo-wrap">
+                <i class="fas fa-heart-pulse logo-icon"></i>
+                <div class="logo-text">
+                    <h1 class="brand-name">RESCUE<span>HEART</span></h1>
+                </div>
+            </a>
+
+            <button class="mobile-toggle" id="mobile-toggle" aria-label="Open Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <nav class="nav-bar" id="nav-bar">
+                <ul class="nav-menu">
+                    <li class="dropdown">
+    <a href="#" class="nav-link-flex">
+        Home <i class="fas fa-chevron-down"></i>
+    </a>
+    <ul class="dropdown-content">
+        <li><a href="index.html">Home 1</a></li>
+        <li><a href="home2.html">Home 2</a></li>
+    </ul>
+</li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contact.html"class="active">Contact</a></li>
+                    <li class="dropdown">
+                        <a href="#">Dashboard <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-content">
+                            <li><a href="admin.html">Admin</a></li>
+                            <li><a href="user.html">User</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="action-bundle">
+                <div class="toggles">
+                    <button id="theme-toggle"><i class="fas fa-moon"></i></button>
+                    <button id="rtl-toggle" class="control-btn">RTL</button>
+                </div>
+                <a href="login.html" class="login-btn">Login</a>
+<a href="enroll.html" class="login-btn btn-enroll-black">Enroll</a>
+     
+            </div>
+        </div>
+    </div>
+</header>
+
+<section class="contact-header-simple">
+    <div class="container">
+        <h1 class="display-title">
+            <span class="text-black">Let's Save</span> 
+            <span>Lives Together</span>
+        </h1>
+        <p class="lead-text">Questions about adoption or volunteering? Reach out to our team.</p>
+    </div>
+</section>
+
+<section class="rescue-grid-layout">
+  <div class="rescue-form-container">
+    <div class="accent-header">
+      <span class="accent-line"></span>
+      <span class="accent-text">CONNECT</span>
+    </div>
+    
+    <h2 class="main-title">Rescue Inquiry</h2>
+    
+    <p class="intro-text">
+      Complete the form below to inquire about group volunteer shifts or custom events. 
+      Individual records can be tracked via the 
+      <a href="#" class="inline-link">Volunteer Dashboard</a>.
+    </p>
+
+    <form class="rescue-form">
+      <div class="form-row">
+        <div class="field-group">
+          <label>First Name *</label>
+          <input type="text" placeholder="First Name" required>
+        </div>
+        <div class="field-group">
+          <label>Last Name *</label>
+          <input type="text" placeholder="Last Name" required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field-group">
+          <label>Email *</label>
+          <input type="email" placeholder="your@email.com" required>
+        </div>
+        <div class="field-group">
+          <label>Phone</label>
+          <input type="tel" placeholder="(555) 000-0000">
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>Interested Role</label>
+        <select>
+          <option selected disabled>Select a role (optional)</option>
+          <option>Volunteer</option>
+          <option>Foster Parent</option>
+          <option>Medical Records</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label>Your Message *</label>
+        <textarea rows="4" placeholder="Tell us about your experience or availability..." required></textarea>
+      </div>
+
+      <div class="checkbox-container">
+        <input type="checkbox" id="terms" required>
+        <label for="terms">I understand that this is an inquiry only and does not guarantee a placement until confirmed by a coordinator.</label>
+      </div>
+
+      <button type="submit" class="btn-submit">
+        Send Inquiry <span class="arrow">↗</span>
+      </button>
+    </form>
+  </div>
+
+  <div class="rescue-info-container">
+    <div class="info-block">
+      <div class="accent-header">
+        <span class="accent-line"></span>
+        <span class="accent-text">FIND US</span>
+      </div>
+      <h3 class="side-title">Our Shelter</h3>
+      <p class="side-desc">Located in Midtown Manhattan. Parking is available in the building garage on floors B1–B3.</p>
+      
+      <div class="map-frame">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.317411032338!2d-73.9875156234199!3d40.758362635032!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25855c6480299%3A0x55194ec5a1ae072e!2sTimes%20Square!5e0!3m2!1sen!2sus!4v1714000000000!5m2!1sen!2sus" 
+          width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+        </iframe>
+      </div>
+    </div>
+    <div class="info-block">
+      <div class="accent-header">
+        <span class="accent-line"></span>
+        <span class="accent-text">FOLLOW US</span>
+      </div>
+      <div class="social-pills">
+    <button onclick="handleSocialLogin('Google')" class="social-btn google-login">
+        <i class="fab fa-google"></i> Google
+    </button>
+    
+    <button onclick="handleSocialLogin('Twitter')" class="social-btn twitter-login">
+        <i class="fab fa-twitter"></i> Twitter
+    </button>
+    
+    <button onclick="handleSocialLogin('Facebook')" class="social-btn facebook-login">
+        <i class="fab fa-facebook-f"></i> Facebook
+    </button>
+</div>
+    </div>
+
+    <div class="impact-box">
+      <p><strong>Impact Notice</strong> — Please arrive 15 minutes prior to your scheduled orientation. Late arrivals may need to reschedule. Thank you for supporting our mission.</p>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="faq-section">
+    <div class="container">
+        <div class="section-header centered">
+            <span class="badge-gold">COMMON INQUIRIES</span>
+            <h2 class="section-h">Questions & <span>Answers</span></h2>
+        </div>
+
+        <div class="faq-wrapper">
+            <div class="faq-item">
+                <input type="checkbox" id="faq1" class="faq-toggle">
+                <label for="faq1" class="faq-question">
+                    <h3>How do I start the adoption process?</h3>
+                    <div class="faq-icon"><i class="fas fa-plus"></i></div>
+                </label>
+                <div class="faq-answer">
+                    <p>Adoptions begin with a digital application through our portal. Once pre-screened, our team schedules a professional meet-and-greet.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <input type="checkbox" id="faq2" class="faq-toggle">
+                <label for="faq2" class="faq-question">
+                    <h3>What medical care do rescue animals receive?</h3>
+                    <div class="faq-icon"><i class="fas fa-plus"></i></div>
+                </label>
+                <div class="faq-answer">
+                    <p>Every animal undergoes a full diagnostic panel, including vaccinations, microchipping, and spay/neuter surgery.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <input type="checkbox" id="faq3" class="faq-toggle">
+                <label for="faq3" class="faq-question">
+                    <h3>Can I volunteer if I work a full-time job?</h3>
+                    <div class="faq-icon"><i class="fas fa-plus"></i></div>
+                </label>
+                <div class="faq-answer">
+                    <p>Yes. Our volunteer dashboard allows you to claim shifts that fit your professional schedule.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<footer class="rh-footer-premium">
+    <div class="f-container">
+        <div class="f-col-brand">
+           <div class="f-logo-wrap">
+    
+             <a href="index.html" class="logo-wrap">
+                <i class="fas fa-heart-pulse logo-icon"></i>
+                <div class="logo-text">
+                    <h1 class="brand-name">RESCUE<span>HEART</span></h1>
+                </div>
+            </a>
+</div>
+            <p class="f-about-text">Dedicated to providing a second chance for every paw. Join our mission to rescue and rehab animals in need.</p>
+           <div class="f-social-minimal">
+    <a href="#" aria-label="Google"><i class="fa-brands fa-google"></i></a>
+    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+</div>
+        </div>
+
+        <div class="f-col">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="about.html">Mission</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="blog.html">Stories</a></li>
+                <li><a href="volunteer.html">Portal</a></li>
+            </ul>
+        </div>
+
+        <div class="f-col">
+            <h3>Resources</h3>
+            <ul>
+                <li><a href="faq.html">FAQ</a></li>
+                <li><a href="privacy.html">Privacy</a></li>
+                <li><a href="terms.html">Terms</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+
+        <div class="f-col-contact">
+    <h3>Get Involved</h3>
+    <div class="contact-item">
+        <i class="fas fa-envelope"></i>
+        <p>hello@rescueheart.org</p>
+    </div>
+    <div class="contact-item">
+        <i class="fas fa-phone"></i>
+        <p>+1 (555) 123-4567</p>
+    </div>
+    <a href="donate.html" class="f-btn-primary">Donate Now &rarr;</a>
+</div>
+    </div>
+
+    <div class="f-bottom">
+    <div class="f-container">
+        <p>&copy; 2026 RescueHeart. All rights reserved.</p>
+    </div>
+</div>
+</footer>
+<script>
+    // --- PERSISTENCE LOGIC ---
+    const applyPreferences = () => {
+        const savedTheme = localStorage.getItem('theme');
+        const savedDir = localStorage.getItem('dir');
+        if (savedTheme === 'dark') {
+            document.body.classList.add('dark-mode');
+            updateThemeIcons(true);
+        }
+        if (savedDir === 'rtl') {
+            document.documentElement.setAttribute('dir', 'rtl');
+            updateRtlButtons(true);
+        }
+    };
+
+    const updateThemeIcons = (isDark) => {
+        const desktopBtn = document.getElementById('theme-toggle');
+        const mobileBtn = document.getElementById('v-dark-toggle');
+        const icon = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        const text = isDark ? '☀️ LIGHT' : '🌙 DARK';
+        if (desktopBtn) desktopBtn.innerHTML = icon;
+        if (mobileBtn) mobileBtn.innerHTML = isDark ? '☀️' : '🌙'; // Icon only for the bottom row
+    };
+
+    const updateRtlButtons = (isRTL) => {
+        const desktopBtn = document.getElementById('rtl-toggle');
+        const mobileBtn = document.getElementById('v-rtl-toggle');
+        if (desktopBtn) desktopBtn.innerHTML = isRTL ? 'LTR' : 'RTL';
+        if (mobileBtn) mobileBtn.innerHTML = isRTL ? 'LTR' : 'RTL';
+    };
+
+    const toggleTheme = () => {
+        const isDark = document.body.classList.toggle('dark-mode');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        updateThemeIcons(isDark);
+    };
+
+    const toggleRTL = () => {
+        const htmlTag = document.documentElement;
+        const isRTL = htmlTag.getAttribute('dir') === 'rtl';
+        const newDir = isRTL ? 'ltr' : 'rtl';
+        htmlTag.setAttribute('dir', newDir);
+        localStorage.setItem('dir', newDir);
+        updateRtlButtons(!isRTL);
+    };
+
+    // --- INITIALIZE ON PAGE LOAD ---
+    document.addEventListener('DOMContentLoaded', () => {
+        applyPreferences();
+        const themeBtn = document.getElementById('theme-toggle');
+        if (themeBtn) themeBtn.onclick = toggleTheme;
+        const rtlBtn = document.getElementById('rtl-toggle');
+        if (rtlBtn) rtlBtn.onclick = toggleRTL;
+
+        const currentPage = window.location.pathname.split("/").pop() || "index.html";
+        const activeLink = document.querySelector(`.nav-menu a[href="${currentPage}"]`);
+        if (activeLink) {
+            activeLink.classList.add('active');
+            const dropdown = activeLink.closest('.dropdown');
+            if (dropdown) {
+                const parentA = dropdown.querySelector('a');
+                if (parentA) parentA.classList.add('active');
+            }
+        }
+    });
+
+    // --- MOBILE MENU INJECTION ---
+    document.addEventListener('click', function (e) {
+        const isToggle = e.target.closest('.mobile-toggle') || e.target.classList.contains('fa-bars');
+        
+        if (isToggle) {
+            e.preventDefault();
+            
+            const currentPage = window.location.pathname.split("/").pop() || "index.html";
+            const isActive = (path) => currentPage === path ? 'active' : '';
+            const isParentActive = (paths) => paths.includes(currentPage) ? 'active' : '';
+
+            if (!document.getElementById('vault-injected-menu')) {
+                const menuHTML = `
+                    <div id="vault-injected-menu" class="v-sidebar">
+                        <div class="v-header">
+                            <a href="index.html" class="logo-wrap">
+                                <i class="fas fa-heart-pulse logo-icon"></i>
+                                <div class="logo-text">
+                                    <h1 class="brand-name">RESCUE<span>HEART</span></h1>
+                                </div>
+                            </a>
+                            <button id="v-close-btn">×</button>
+                        </div>
+                        <ul class="v-nav">
+                            <li class="v-has-drop ${isParentActive(['index.html', 'home2.html'])}">
+                                <a href="#" class="v-trigger ${isParentActive(['index.html', 'home2.html'])}">Home <i class="fas fa-chevron-down"></i></a>
+                                <ul class="v-sub">
+                                    <li><a href="index.html" class="${isActive('index.html')}">Home 1</a></li>
+                                    <li><a href="home2.html" class="${isActive('home2.html')}">Home 2</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="about.html" class="${isActive('about.html')}">About</a></li>
+                            <li><a href="services.html" class="${isActive('services.html')}">Services</a></li>
+                            <li><a href="blog.html" class="${isActive('blog.html')}">Blog</a></li>
+                            <li><a href="contact.html" class="${isActive('contact.html')}">Contact</a></li>
+                            <li class="v-has-drop ${isParentActive(['admin.html', 'user.html'])}">
+                                <a href="#" class="v-trigger ${isParentActive(['admin.html', 'user.html'])}">Dashboard <i class="fas fa-chevron-down"></i></a>
+                                <ul class="v-sub">
+                                    <li><a href="admin.html" class="${isActive('admin.html')}">Admin</a></li>
+                                    <li><a href="user.html" class="${isActive('user.html')}">User</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                        
+                        <div class="v-footer">
+                            <!-- Buttons Row (Styled like image 1) -->
+                            <div class="v-auth-row">
+                                <a href="login.html" class="v-login-btn">LOGIN</a>
+                                <a href="enroll.html" class="v-enroll-btn">ENROLL</a>
+                            </div>
+                            
+                            <!-- Utils Row (Layout like image 2) -->
+                            <div class="v-utils-row">
+                                <button id="v-dark-toggle" class="v-util-link">🌙</button>
+                                <button id="v-rtl-toggle" class="v-util-link">RTL </button>
+                            </div>
+                        </div>
+                    </div>`;
+                document.body.insertAdjacentHTML('beforeend', menuHTML);
+                
+                document.getElementById('v-dark-toggle').onclick = toggleTheme;
+                document.getElementById('v-rtl-toggle').onclick = toggleRTL;
+                
+                document.querySelectorAll('.v-trigger').forEach(trigger => {
+                    trigger.onclick = (event) => {
+                        event.preventDefault();
+                        trigger.parentElement.classList.toggle('active');
+                    };
+                });
+
+                document.getElementById('v-close-btn').onclick = () => {
+                    document.getElementById('vault-injected-menu').classList.remove('open');
+                    document.body.style.overflow = 'auto';
+                };
+            }
+
+            updateThemeIcons(document.body.classList.contains('dark-mode'));
+            updateRtlButtons(document.documentElement.getAttribute('dir') === 'rtl');
+
+            const menuElement = document.getElementById('vault-injected-menu');
+            if(menuElement) {
+                setTimeout(() => {
+                    menuElement.classList.add('open');
+                    document.body.style.overflow = 'hidden';
+                }, 10);
+            }
+        }
+    });
+</script>
+</body>
+</html>

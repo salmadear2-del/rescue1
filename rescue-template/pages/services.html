@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RescueHeart | Compassionate Animal Rescue & Adoption</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Varela+Round&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<header class="main-header">
+    <div class="header-inner-centered">
+        <div class="header-middle-content">
+            <a href="index.html" class="logo-wrap">
+                <i class="fas fa-heart-pulse logo-icon"></i>
+                <div class="logo-text">
+                    <h1 class="brand-name">RESCUE<span>HEART</span></h1>
+                </div>
+            </a>
+
+            <button class="mobile-toggle" id="mobile-toggle" aria-label="Open Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <nav class="nav-bar" id="nav-bar">
+                <ul class="nav-menu">
+                    <li class="dropdown">
+                        <a href="#">Home <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-content">
+                            <li><a href="index.html">Home 1</a></li>
+                            <li><a href="home2.html">Home 2</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html"class="active">Services</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li class="dropdown">
+                        <a href="#">Dashboard <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-content">
+                            <li><a href="admin.html">Admin</a></li>
+                            <li><a href="user.html">User</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="action-bundle">
+                <div class="toggles">
+                    <button id="theme-toggle"><i class="fas fa-moon"></i></button>
+                    <button id="rtl-toggle" class="control-btn">RTL</button>
+                </div>
+                <a href="login.html" class="login-btn">Login</a>
+<a href="enroll.html" class="login-btn btn-enroll-black">Enroll</a>
+
+            </div>
+        </div>
+    </div>
+</header>
+    <!-- Hero Section -->
+    <section class="services-hero">
+        <div class="services-overlay">
+            <div class="services-hero-content">
+                <h1>Services & Packages</h1>
+                <p>Dedicated care solutions for rescued animals and compassionate supporters.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-main">
+        <div class="section-title">
+            <h2>Our Rescue Services</h2>
+            <p>Comprehensive support for animals, volunteers, and adopters.</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <img src="../images/img9.webp" alt="Rescue Service">
+                <h3>Emergency Rescue</h3>
+                <p>Immediate assistance for abandoned, injured, or endangered animals.</p>
+            </div>
+
+            <div class="service-card">
+                <img src="../images/imggggggg.webp" alt="Medical Care">
+                <h3>Veterinary Care</h3>
+                <p>Health checkups, treatments, and rehabilitation support programs.</p>
+            </div>
+
+            <div class="service-card">
+                <img src="../images/img10.webp" alt="Adoption">
+                <h3>Adoption Assistance</h3>
+                <p>Helping rescued pets find loving and responsible forever homes.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+<!-- START OF ISOLATED SERVICE PACKAGES SECTION -->
+<section id="rh-packages-section">
+    <div class="rh-pkg-container">
+        
+        <input type="radio" name="rh-freq-engine" id="rh-tab-day" class="rh-engine-radio">
+        <input type="radio" name="rh-freq-engine" id="rh-tab-week" class="rh-engine-radio">
+        <input type="radio" name="rh-freq-engine" id="rh-tab-month" class="rh-engine-radio" checked>
+        <input type="radio" name="rh-freq-engine" id="rh-tab-year" class="rh-engine-radio">
+
+        <div class="rh-pkg-header">
+            <h2 class="rh-pkg-heading">Animal Care & Sponsorship Packages</h2>
+            <p1 class="rh-pkg-subtext">Choose a sponsorship package to directly cover the cost of rescuing, feeding, treating, and rehoming an animal in desperate need.</p1>
+            
+            <div class="rh-frequency-toggle-wrapper">
+                <label for="rh-tab-day" class="rh-freq-label" id="rh-lbl-day">Daily</label>
+                <label for="rh-tab-week" class="rh-freq-label" id="rh-lbl-week">Weekly</label>
+                <label for="rh-tab-month" class="rh-freq-label" id="rh-lbl-month">Monthly</label>
+                <label for="rh-tab-year" class="rh-freq-label" id="rh-lbl-year">Yearly</label>
+            </div>
+        </div>
+
+        <div class="rh-pkg-grid">
+            
+            <div class="rh-pkg-card">
+                <div class="rh-pkg-badge-spacer"></div>
+                
+                <h3 class="rh-pkg-title rh-show-day">Daily Meal Pass</h3>
+                <h3 class="rh-pkg-title rh-show-week">Weekly Care Box</h3>
+                <h3 class="rh-pkg-title rh-show-month">Rescue Welcome Kit</h3>
+                <h3 class="rh-pkg-title rh-show-year">Annual Sanctuary Patron</h3>
+
+                <div class="rh-pkg-price-box">
+                    <span class="rh-pkg-currency">$</span>
+                    <span class="rh-pkg-amount rh-show-day">5</span>
+                    <span class="rh-pkg-amount rh-show-week">20</span>
+                    <span class="rh-pkg-amount rh-show-month">35</span>
+                    <span class="rh-pkg-amount rh-show-year">350</span>
+                    
+                    <span class="rh-pkg-term rh-show-day">/day</span>
+                    <span class="rh-pkg-term rh-show-week">/week</span>
+                    <span class="rh-pkg-term rh-show-month">/month</span>
+                    <span class="rh-pkg-term rh-show-year">/year</span>
+                </div>
+
+                <p class="rh-pkg-desc rh-show-day">Provides fresh, nutrient-rich meals and clean water for three rescue animals today.</p>
+                <p class="rh-pkg-desc rh-show-week">Supplies essential grooming, dietary extensions, and toys for an animal awaiting adoption.</p>
+                <p class="rh-pkg-desc rh-show-month">Perfect for supporting a newly admitted rescue animal during their critical first 48 hours of intake.</p>
+                <p class="rh-pkg-desc rh-show-year">Guarantees full annual vaccination maintenance and security protection updates for senior residents.</p>
+                
+                <ul class="rh-pkg-features">
+                    <li><i class="fa-solid fa-circle-check"></i> Complete intake nutrition & food</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Soft bedding & safe crate setup</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Initial deworming & flea treatment</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Digital adoption profile creation</li>
+                </ul>
+                
+                <a href="#" class="rh-pkg-btn rh-btn-outline">Sponsor Kit</a>
+            </div>
+
+            <div class="rh-pkg-card rh-pkg-featured">
+                <div class="rh-pkg-badge">Most Impact</div>
+                
+                <h3 class="rh-pkg-title rh-show-day">Daily Clinic Bed</h3>
+                <h3 class="rh-pkg-title rh-show-week">Weekly Med Support</h3>
+                <h3 class="rh-pkg-title rh-show-month">Medical Champion</h3>
+                <h3 class="rh-pkg-title rh-show-year">Lifesaver Legacy Circle</h3>
+
+                <div class="rh-pkg-price-box">
+                    <span class="rh-pkg-currency">$</span>
+                    <span class="rh-pkg-amount rh-show-day">15</span>
+                    <span class="rh-pkg-amount rh-show-week">40</span>
+                    <span class="rh-pkg-amount rh-show-month">85</span>
+                    <span class="rh-pkg-amount rh-show-year">850</span>
+                    
+                    <span class="rh-pkg-term rh-show-day">/day</span>
+                    <span class="rh-pkg-term rh-show-week">/week</span>
+                    <span class="rh-pkg-term rh-show-month">/month</span>
+                    <span class="rh-pkg-term rh-show-year">/year</span>
+                </div>
+
+                <p class="rh-pkg-desc rh-show-day">Secures emergency shelter, monitoring, and warmth for a critical animal inside our recovery clinic.</p>
+                <p class="rh-pkg-desc rh-show-week">Funds continuous prescription updates, physical therapy, and dressing changes for injured pets.</p>
+                <p class="rh-pkg-desc rh-show-month">Directly funds intensive veterinary treatment, surgeries, physical therapy, and prescription diets.</p>
+                <p class="rh-pkg-desc rh-show-year">Our highest impact partnership. Sponsors multi-stage surgeries and long-term diagnostic panels.</p>
+                
+                <ul class="rh-pkg-features">
+                    <li><i class="fa-solid fa-circle-check"></i> Co-funds complex veterinary surgeries</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Full core vaccination sequences</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Mandatory spay or neuter procedure</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Personalized monthly recovery updates</li>
+                </ul>
+                
+                <a href="#" class="rh-pkg-btn rh-btn-solid">Become a Champion</a>
+            </div>
+
+            <div class="rh-pkg-card">
+                <div class="rh-pkg-badge-spacer"></div>
+                
+                <h3 class="rh-pkg-title rh-show-day">Daily Guardian</h3>
+                <h3 class="rh-pkg-title rh-show-week">Weekly Field Run</h3>
+                <h3 class="rh-pkg-title rh-show-month">Forever Matchmaker</h3>
+                <h3 class="rh-pkg-title rh-show-year">Ultimate Rehoming Ally</h3>
+
+                <div class="rh-pkg-price-box">
+                    <span class="rh-pkg-currency">$</span>
+                    <span class="rh-pkg-amount rh-show-day">25</span>
+                    <span class="rh-pkg-amount rh-show-week">75</span>
+                    <span class="rh-pkg-amount rh-show-month">150</span>
+                    <span class="rh-pkg-amount rh-show-year">1500</span>
+                    
+                    <span class="rh-pkg-term rh-show-day">/day</span>
+                    <span class="rh-pkg-term rh-show-week">/week</span>
+                    <span class="rh-pkg-term rh-show-month">/month</span>
+                    <span class="rh-pkg-term rh-show-year">/year</span>
+                </div>
+
+                <p class="rh-pkg-desc rh-show-day">Covers a full day of professional behavioral coaching and social integration training exercises.</p>
+                <p class="rh-pkg-desc rh-show-week">Sponsors field-intake processing, transport expenses, and temporary foster support tools.</p>
+                <p class="rh-pkg-desc rh-show-month">Completely covers the transition, adoption processing, background verification, and training for an animal.</p>
+                <p class="rh-pkg-desc rh-show-year">Sponsors fully extended local rescue sweeps, structural safety checks, and high-volume matching programs.</p>
+                
+                <ul class="rh-pkg-features">
+                    <li><i class="fa-solid fa-circle-check"></i> Standard microchip identification</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Premium adoption matching screening</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Professional behavioral training sessions</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Welcome-home care package for families</li>
+                </ul>
+                
+                <a href="#" class="rh-pkg-btn rh-btn-outline">Sponsor Match</a>
+            </div>
+
+        </div>
+    </div>
+</section>
+<!-- VOLUNTEER PROGRAM SECTION -->
+<section class="volunteer-program">
+    <div class="section-title">
+        <h2>Volunteer With Purpose</h2>
+        <p>Join hands with our rescue teams and create meaningful change.</p>
+    </div>
+
+    <div class="volunteer-wrapper">
+        <div class="volunteer-image">
+            <img src="../images/img11.webp" alt="Volunteer Program">
+        </div>
+
+        <div class="volunteer-content">
+            <h3>Why Become a Volunteer?</h3>
+            <p>
+                Volunteers are the heart of our organization. From animal care
+                and adoption events to awareness campaigns, your time and skills
+                directly improve lives.
+            </p>
+
+            <ul>
+                <li>✔ Flexible scheduling for all volunteers</li>
+                <li>✔ Training and mentorship provided</li>
+                <li>✔ Opportunities in rescue, foster, and events</li>
+            </ul>
+
+            <a href="#">Apply as Volunteer</a>
+        </div>
+    </div>
+</section>
+<!-- IMPACT STORIES SECTION -->
+<section class="impact-stories">
+  <div class="impact-container">
+
+    <div class="impact-left">
+      <span class="impact-tag">Our Impact</span>
+      <h2>Changing Lives, One Rescue at a Time</h2>
+      <p>
+        Every adoption, donation, and volunteer effort helps us create safer,
+        healthier futures for animals in need. Together, we build a stronger,
+        more compassionate community.
+      </p>
+
+      <div class="impact-stats">
+        <div class="stat-box">
+          <h3>2,500+</h3>
+          <p>Animals Rescued</p>
+        </div>
+
+        <div class="stat-box">
+          <h3>1,200+</h3>
+          <p>Successful Adoptions</p>
+        </div>
+
+        <div class="stat-box">
+          <h3>800+</h3>
+          <p>Active Volunteers</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="impact-right">
+      <img src="../images/imggggggg.webp" alt="Animal Rescue">
+    </div>
+
+  </div>
+</section>
+<!-- FOOTER SECTION FOR LOCAL NON-PROFIT / ANIMAL RESCUE -->
+
+<footer class="rh-footer-premium">
+    <div class="f-container">
+        <div class="f-col-brand">
+           <div class="f-logo-wrap">
+    
+             <a href="index.html" class="logo-wrap">
+                <i class="fas fa-heart-pulse logo-icon"></i>
+                <div class="logo-text">
+                    <h1 class="brand-name">RESCUE<span>HEART</span></h1>
+                </div>
+            </a>
+</div>
+            <p class="f-about-text">Dedicated to providing a second chance for every paw. Join our mission to rescue and rehab animals in need.</p>
+            <div class="f-social-minimal">
+                <a href="#" aria-label="Google"><i class="fa-brands fa-google"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+
+        <div class="f-col">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="about.html">Mission</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="blog.html">Stories</a></li>
+                <li><a href="volunteer.html">Portal</a></li>
+            </ul>
+        </div>
+
+        <div class="f-col">
+            <h3>Resources</h3>
+            <ul>
+                <li><a href="faq.html">FAQ</a></li>
+                <li><a href="privacy.html">Privacy</a></li>
+                <li><a href="terms.html">Terms</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+
+        <div class="f-col-contact">
+    <h3>Get Involved</h3>
+    <div class="contact-item">
+        <i class="fas fa-envelope"></i>
+        <p>hello@rescueheart.org</p>
+    </div>
+    <div class="contact-item">
+        <i class="fas fa-phone"></i>
+        <p>+1 (555) 123-4567</p>
+    </div>
+    <a href="donate.html" class="f-btn-primary">Donate Now &rarr;</a>
+</div>
+    </div>
+
+    <div class="f-bottom">
+    <div class="f-container">
+        <p>&copy; 2026 RescueHeart. All rights reserved.</p>
+    </div>
+</div>
+</footer>
+<script>
+    // --- PERSISTENCE LOGIC ---
+    const applyPreferences = () => {
+        const savedTheme = localStorage.getItem('theme');
+        const savedDir = localStorage.getItem('dir');
+        if (savedTheme === 'dark') {
+            document.body.classList.add('dark-mode');
+            updateThemeIcons(true);
+        }
+        if (savedDir === 'rtl') {
+            document.documentElement.setAttribute('dir', 'rtl');
+            updateRtlButtons(true);
+        }
+    };
+
+    const updateThemeIcons = (isDark) => {
+        const desktopBtn = document.getElementById('theme-toggle');
+        const mobileBtn = document.getElementById('v-dark-toggle');
+        const icon = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        const text = isDark ? '☀️ LIGHT' : '🌙 DARK';
+        if (desktopBtn) desktopBtn.innerHTML = icon;
+        if (mobileBtn) mobileBtn.innerHTML = isDark ? '☀️' : '🌙'; // Icon only for the bottom row
+    };
+
+    const updateRtlButtons = (isRTL) => {
+        const desktopBtn = document.getElementById('rtl-toggle');
+        const mobileBtn = document.getElementById('v-rtl-toggle');
+        if (desktopBtn) desktopBtn.innerHTML = isRTL ? 'LTR' : 'RTL';
+        if (mobileBtn) mobileBtn.innerHTML = isRTL ? 'LTR' : 'RTL';
+    };
+
+    const toggleTheme = () => {
+        const isDark = document.body.classList.toggle('dark-mode');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        updateThemeIcons(isDark);
+    };
+
+    const toggleRTL = () => {
+        const htmlTag = document.documentElement;
+        const isRTL = htmlTag.getAttribute('dir') === 'rtl';
+        const newDir = isRTL ? 'ltr' : 'rtl';
+        htmlTag.setAttribute('dir', newDir);
+        localStorage.setItem('dir', newDir);
+        updateRtlButtons(!isRTL);
+    };
+
+    // --- INITIALIZE ON PAGE LOAD ---
+    document.addEventListener('DOMContentLoaded', () => {
+        applyPreferences();
+        const themeBtn = document.getElementById('theme-toggle');
+        if (themeBtn) themeBtn.onclick = toggleTheme;
+        const rtlBtn = document.getElementById('rtl-toggle');
+        if (rtlBtn) rtlBtn.onclick = toggleRTL;
+
+        const currentPage = window.location.pathname.split("/").pop() || "index.html";
+        const activeLink = document.querySelector(`.nav-menu a[href="${currentPage}"]`);
+        if (activeLink) {
+            activeLink.classList.add('active');
+            const dropdown = activeLink.closest('.dropdown');
+            if (dropdown) {
+                const parentA = dropdown.querySelector('a');
+                if (parentA) parentA.classList.add('active');
+            }
+        }
+    });
+
+    // --- MOBILE MENU INJECTION ---
+    document.addEventListener('click', function (e) {
+        const isToggle = e.target.closest('.mobile-toggle') || e.target.classList.contains('fa-bars');
+        
+        if (isToggle) {
+            e.preventDefault();
+            
+            const currentPage = window.location.pathname.split("/").pop() || "index.html";
+            const isActive = (path) => currentPage === path ? 'active' : '';
+            const isParentActive = (paths) => paths.includes(currentPage) ? 'active' : '';
+
+            if (!document.getElementById('vault-injected-menu')) {
+                const menuHTML = `
+                    <div id="vault-injected-menu" class="v-sidebar">
+                        <div class="v-header">
+                            <a href="index.html" class="logo-wrap">
+                                <i class="fas fa-heart-pulse logo-icon"></i>
+                                <div class="logo-text">
+                                    <h1 class="brand-name">RESCUE<span>HEART</span></h1>
+                                </div>
+                            </a>
+                            <button id="v-close-btn">×</button>
+                        </div>
+                        <ul class="v-nav">
+                            <li class="v-has-drop ${isParentActive(['index.html', 'home2.html'])}">
+                                <a href="#" class="v-trigger ${isParentActive(['index.html', 'home2.html'])}">Home <i class="fas fa-chevron-down"></i></a>
+                                <ul class="v-sub">
+                                    <li><a href="index.html" class="${isActive('index.html')}">Home 1</a></li>
+                                    <li><a href="home2.html" class="${isActive('home2.html')}">Home 2</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="about.html" class="${isActive('about.html')}">About</a></li>
+                            <li><a href="services.html" class="${isActive('services.html')}">Services</a></li>
+                            <li><a href="blog.html" class="${isActive('blog.html')}">Blog</a></li>
+                            <li><a href="contact.html" class="${isActive('contact.html')}">Contact</a></li>
+                            <li class="v-has-drop ${isParentActive(['admin.html', 'user.html'])}">
+                                <a href="#" class="v-trigger ${isParentActive(['admin.html', 'user.html'])}">Dashboard <i class="fas fa-chevron-down"></i></a>
+                                <ul class="v-sub">
+                                    <li><a href="admin.html" class="${isActive('admin.html')}">Admin</a></li>
+                                    <li><a href="user.html" class="${isActive('user.html')}">User</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                        
+                        <div class="v-footer">
+                            <!-- Buttons Row (Styled like image 1) -->
+                            <div class="v-auth-row">
+                                <a href="login.html" class="v-login-btn">LOGIN</a>
+                                <a href="enroll.html" class="v-enroll-btn">ENROLL</a>
+                            </div>
+                            
+                            <!-- Utils Row (Layout like image 2) -->
+                            <div class="v-utils-row">
+                                <button id="v-dark-toggle" class="v-util-link">🌙</button>
+                                <button id="v-rtl-toggle" class="v-util-link">RTL </button>
+                            </div>
+                        </div>
+                    </div>`;
+                document.body.insertAdjacentHTML('beforeend', menuHTML);
+                
+                document.getElementById('v-dark-toggle').onclick = toggleTheme;
+                document.getElementById('v-rtl-toggle').onclick = toggleRTL;
+                
+                document.querySelectorAll('.v-trigger').forEach(trigger => {
+                    trigger.onclick = (event) => {
+                        event.preventDefault();
+                        trigger.parentElement.classList.toggle('active');
+                    };
+                });
+
+                document.getElementById('v-close-btn').onclick = () => {
+                    document.getElementById('vault-injected-menu').classList.remove('open');
+                    document.body.style.overflow = 'auto';
+                };
+            }
+
+            updateThemeIcons(document.body.classList.contains('dark-mode'));
+            updateRtlButtons(document.documentElement.getAttribute('dir') === 'rtl');
+
+            const menuElement = document.getElementById('vault-injected-menu');
+            if(menuElement) {
+                setTimeout(() => {
+                    menuElement.classList.add('open');
+                    document.body.style.overflow = 'hidden';
+                }, 10);
+            }
+        }
+    });
+</script>
+
+    <script src="../assets/js/main.js"></script>
+
+
+
+</body>
+</html>

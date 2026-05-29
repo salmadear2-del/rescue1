@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RescueHeart | Coming Soon</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Varela+Round&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* 1. DEFINE THEME VARIABLES */
+        :root {
+            --bg-color: #ffffff;
+            --text-main: #2d3436;
+            --text-muted: #636e72;
+            --accent-gold: #c6a35d;
+            --box-bg: #f8f9fa;
+            --input-bg: #ffffff;
+            --border-color: #dfe6e9;
+            --transition: all 0.3s ease;
+        }
+
+        /* 2. DARK MODE PALETTE */
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --text-main: #f5f6fa;
+            --text-muted: #b2bec3;
+            --box-bg: #1e1e1e;
+            --input-bg: #2d3436;
+            --border-color: #3d3d3d;
+        }
+
+        /* 3. CORE STYLES */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Quicksand', sans-serif;
+            transition: var(--transition);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- IMMACULATE HEADER SYSTEM --- */
+        .page-header {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            box-sizing: border-box;
+            padding: 30px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        /* Seamless RTL Switching Support */
+        [dir="rtl"] .page-header {
+            flex-direction: row-reverse;
+        }
+
+        .logo-link {
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .logo-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            font-size: 38px;
+            color: var(--accent-gold);
+            line-height: 1;
+        }
+
+        .brand-name {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2d3436;
+            letter-spacing: -0.5px;
+            font-family: 'Quicksand', sans-serif;
+        }
+        
+        [data-theme="dark"] .brand-name {
+            color: #ffffff;
+        }
+
+        .brand-accent {
+            color: var(--accent-gold);
+            font-weight: 400;
+        }
+
+        /* Fixed Separation: Plain Controls matching Target View */
+        .top-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .control-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 5px;
+            cursor: pointer;
+            font-weight: 700;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 15px;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .control-btn:hover {
+            color: var(--text-main);
+        }
+
+        .control-btn i {
+            font-size: 16px;
+        }
+
+        /* Main Context Component Layout */
+        .coming-soon {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px 24px 60px 24px;
+        }
+
+        .container { 
+            max-width: 750px; 
+            width: 100%; 
+        }
+
+        .cs-content h1 {
+            font-size: 3rem;
+            margin: 0 0 20px 0;
+            font-family: 'Varela Round', sans-serif;
+            color: var(--text-main);
+            line-height: 1.2;
+        }
+
+        .cs-content h1 span { color: var(--accent-gold); }
+        .cs-content p { color: var(--text-muted); font-size: 1.2rem; margin: 0 0 45px 0; line-height: 1.6; }
+
+        /* Countdown Container Styles */
+        .countdown-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 50px;
+            align-items: center;
+        }
+
+        .time-box {
+            background: var(--box-bg);
+            padding: 22px;
+            border-radius: 16px;
+            min-width: 115px;
+            transition: var(--transition);
+            box-sizing: border-box;
+        }
+
+        .time-box span { font-size: 2.6rem; font-weight: 700; color: var(--accent-gold); display: block; line-height: 1; margin-bottom: 6px; }
+        .time-box p { margin: 0; font-size: 0.75rem; color: var(--text-muted); letter-spacing: 2px; font-weight: 700; }
+        .timer-divider { font-size: 2rem; color: var(--border-color); font-weight: 700; line-height: 1; padding-bottom: 15px; }
+
+        /* Notify Section Elements */
+        .notify-section { margin-top: 40px; }
+        .notify-section p { font-size: 1.1rem; color: var(--text-main); font-weight: 600; margin-bottom: 20px; }
+        
+        .notify-form {
+            display: flex;
+            max-width: 480px;
+            margin: 0 auto;
+            gap: 12px;
+        }
+
+        .notify-form input {
+            flex: 1;
+            padding: 16px 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background: var(--input-bg);
+            color: var(--text-main);
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .notify-form input:focus {
+            border-color: var(--accent-gold);
+        }
+
+        .notify-form button {
+            padding: 16px 28px;
+            border-radius: 12px;
+            border: none;
+            background: var(--accent-gold);
+            color: white;
+            font-weight: 700;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .notify-form button:hover {
+            opacity: 0.95;
+            transform: translateY(-1px);
+        }
+
+        /* --- IMMACULATE TARGET MOBILE RESPONSIVENESS --- */
+        @media (max-width: 600px) {
+            .page-header {
+                flex-direction: column !important;
+                gap: 16px;
+                /* Extra top padding keeps layout spacious, prevents overlapping elements */
+                padding: 40px 20px 15px 20px;
+                text-align: center;
+            }
+
+            /* Moves buttons higher up right into the natural wireframe corner */
+            .top-controls {
+                position: absolute;
+                top: 15px;
+                right: 20px;
+                gap: 12px;
+            }
+            [dir="rtl"] .top-controls {
+                right: auto;
+                left: 20px;
+            }
+
+            .logo-wrapper {
+                justify-content: center;
+                gap: 10px;
+                margin-top: 10px; /* Separates the stack from buttons safely */
+            }
+
+            .logo-icon {
+                font-size: 34px;
+            }
+
+            .brand-name {
+                font-size: 25px;
+            }
+
+            .cs-content h1 {
+                font-size: 2.1rem;
+                padding: 0;
+            }
+            
+            .cs-content p {
+                font-size: 1rem;
+                margin-bottom: 35px;
+            }
+
+            .countdown-wrapper {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+                max-width: 280px;
+                margin: 0 auto 40px auto;
+            }
+
+            .time-box {
+                min-width: 100%;
+                padding: 16px 10px;
+                border-radius: 12px;
+            }
+
+            .time-box span {
+                font-size: 1.9rem;
+            }
+
+            .timer-divider {
+                display: none;
+            }
+
+            .notify-form {
+                flex-direction: column;
+                gap: 10px;
+                padding: 0 10px;
+            }
+
+            .notify-form input, 
+            .notify-form button {
+                width: 100%;
+                box-sizing: border-box;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .brand-name {
+                font-size: 22px;
+            }
+            .logo-icon {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="page-header">
+    <a href="index.html" class="logo-link">
+        <div class="logo-wrapper">
+            <i class="fas fa-heart-pulse logo-icon"></i>
+            <span class="brand-name">RESCUE<span class="brand-accent">HEART</span></span>
+        </div>
+    </a>
+
+    <div class="top-controls">
+        <button id="rtl-toggle" class="control-btn">RTL</button>
+        <button id="theme-toggle" class="control-btn">
+            <i class="fas fa-moon"></i>
+        </button>
+    </div>
+</header>
+
+<section class="coming-soon">
+    <div class="container">
+        <div class="cs-content">
+            <h1>A New Chapter for <span>Our Furry Friends</span></h1>
+            <p>We are building a state-of-the-art rescue facility. Harder missions, bigger hearts, and an unforgettable journey for every animal.</p>
+        </div>
+
+        <div class="countdown-wrapper">
+            <div class="time-box">
+                <span id="days">209</span>
+                <p>DAYS</p>
+            </div>
+            <div class="timer-divider">:</div>
+            <div class="time-box">
+                <span id="hours">07</span>
+                <p>HOURS</p>
+            </div>
+            <div class="timer-divider">:</div>
+            <div class="time-box">
+                <span id="minutes">33</span>
+                <p>MINUTES</p>
+            </div>
+            <div class="timer-divider">:</div>
+            <div class="time-box">
+                <span id="seconds">29</span>
+                <p>SECONDS</p>
+            </div>
+        </div>
+
+        <div class="notify-section">
+            <p>Be the first to know when we open.</p>
+            <form class="notify-form">
+                <input type="email" placeholder="your@email.com" required>
+                <button type="submit">Notify Me <i class="fas fa-arrow-right"></i></button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const rtlToggle = document.getElementById('rtl-toggle');
+    const htmlEl = document.documentElement;
+
+    // --- Theme & RTL Switch Logic ---
+    themeToggle.addEventListener('click', () => {
+        const isDark = htmlEl.getAttribute('data-theme') === 'dark';
+        const newTheme = isDark ? 'light' : 'dark';
+        htmlEl.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        themeToggle.querySelector('i').className = isDark ? 'fas fa-moon' : 'fas fa-sun';
+    });
+
+    rtlToggle.addEventListener('click', () => {
+        const isRTL = htmlEl.getAttribute('dir') === 'rtl';
+        const newDir = isRTL ? 'ltr' : 'rtl';
+        htmlEl.setAttribute('dir', newDir);
+        localStorage.setItem('direction', newDir);
+        
+        rtlToggle.innerText = isRTL ? 'RTL' : 'LTR';
+    });
+
+    // --- Persistent App State Configuration ---
+    window.onload = () => {
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        const savedDir = localStorage.getItem('direction') || 'ltr';
+        
+        htmlEl.setAttribute('data-theme', savedTheme);
+        htmlEl.setAttribute('dir', savedDir);
+        
+        rtlToggle.innerText = savedDir === 'rtl' ? 'LTR' : 'RTL';
+
+        if (savedTheme === 'dark') {
+            themeToggle.querySelector('i').className = 'fas fa-sun';
+        }
+    };
+</script>
+</body>
+</html>

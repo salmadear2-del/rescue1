@@ -1,0 +1,13 @@
+/* Only applies when <body class="dark-mode"> */
+body.dark-mode {
+    background-color: #1a1a1a;
+    color: #ffffff;
+}
+
+body.dark-mode .header {
+    background-color: #2d2d2d;
+}
+
+body.dark-mode .nav-item {
+    color: #ecf0f1;
+}

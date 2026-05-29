@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RescueHeart Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #F3F4F6; overflow: hidden; }
+        
+        /* Sidebar transition for full-width mobile navigation (Image 2) */
+        #sidebar {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 50;
+        }
+
+        .sidebar-active { 
+            background-color: #1E3A34 !important; 
+            color: white !important; 
+            border-radius: 8px; 
+        }
+
+        /* Page Toggle Visibility */
+        .page-content { display: none; }
+        .page-content.active { display: block; animation: fadeIn 0.4s ease; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Search Container Transition */
+        #search-container {
+            transition: all 0.3s ease;
+            width: 40px;
+        }
+        #search-container.active {
+            width: 280px;
+            background-color: #F3F4F6;
+        }
+
+        /* Dark Mode Overrides */
+        body.dark, body.dark main { background-color: #070b14 !important; }
+        body.dark aside, body.dark header { background-color: #020811 !important; border-color: #1e293b !important; }
+        body.dark .bg-white { background-color: #0e1014 !important; border-color: #1e293b !important; }
+        body.dark h1, body.dark h2, body.dark h3, body.dark p, body.dark span { color: #f8fafc !important; }
+        body.dark .text-gray-500, body.dark .text-gray-400 { color: #94a3b8 !important; }
+
+        /* Brand Typography */
+        .brand-name { font-size: 24px; font-weight: 800; color: #002147; letter-spacing: -0.5px; }
+        .brand-name span { color: #b59449; font-weight: 400; }
+
+        /* Specifically force the first word to be black as per image */
+.brand-name span:first-child {
+    color: #000000 !important;
+    font-weight: 900 !important;
+}
+
+/* Ensure the second word stays the specific gold */
+.brand-name span:last-child {
+    color: #C19A4B !important;
+    font-weight: 500 !important;
+}
+
+/* Vertical alignment for the logo text */
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+/* Tighten the container spacing */
+.sidebar-logo {
+    margin-bottom: 5px !important; /* Reduces space before 'MY PORTAL' */
+}
+
+/* Light Mode: RESCUE is dark navy/black */
+.brand-rescue {
+    color: #1E3A34 !important; 
+}
+
+/* Dark Mode: RESCUE flips to white */
+[data-theme="dark"] .brand-rescue {
+    color: #ffffff !important;
+}
+
+/* Match the tight letter spacing of Image 2 */
+.brand-name {
+    letter-spacing: -1px; 
+    line-height: 1;
+}
+
+/* Ensure the gold part is correct */
+.brand-name span:last-child {
+    color: #C19A4B !important;
+    font-weight: 500;
+    /* Negative margin pulls 'HEART' closer to 'RESCUE' */
+    margin-left: -1px; 
+}
+
+/* Professional Icon sizing */
+.fa-heart-pulse {
+    font-size: 24px;
+}/* Removes default padding from the sidebar container itself */
+aside {
+    padding-top: 0 !important; 
+}
+
+/* Tightens the logo container and removes the bottom margin */
+.sidebar-logo {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    padding-top: 10px !important; /* Minimal space from top of screen */
+}
+
+/* Ensure 'RESCUE' is visible in both modes */
+.brand-rescue {
+    color: #1E3A34 !important; 
+}
+
+[data-theme="dark"] .brand-rescue {
+    color: #ffffff !important;
+}
+
+/* Pulls the 'MY PORTAL' or 'GENERAL' labels higher */
+.nav-label {
+    padding-top: 5px !important;
+    margin-top: 0 !important;
+}
+@media (max-width: 1023px) {
+    /* Shrink navigation links and logout button on mobile screens only */
+    .nav-link, 
+    .mt-auto button {
+        width: 200px!important; /* Adjust percentage or use pixel values like 200px */
+       /* Optional: centers the buttons if they look too left-heavy */
+    }
+}
+@media (max-width: 1023px) {
+    /* Hide the close menu button on mobile screens */
+    #close-menu {
+        display: none !important;
+    }
+
+    /* Optional: Remove the extra empty spacing (mb-6) left behind by the button's wrapper container */
+    .flex.justify-between.items-center.lg\:hidden.mb-6 {
+        display: none !important;
+    }
+}
+@media (max-width: 1023px) {
+    /* Force the sidebar container to collapse to the size of the buttons */
+    #sidebar {
+        width: max-content !important;
+        min-width: 270px !important; /* Ensures the header logo doesn't get squished */
+        padding-right: 1.5rem !important; /* Adds a clean, consistent inner spacing on the right edge */
+    }
+}
+@media (max-width: 1023px) {
+    /* 1. Make the container div visible again, but style it as an absolute overlay */
+    .flex.justify-between.items-center.lg\:hidden.mb-6 {
+        display: block !important;
+        position: absolute !important;
+        top: 8px !important;
+        right: 8px !important;
+        margin-bottom: 0 !important;
+        z-index: 50 !important;
+    }
+
+    /* 2. Bring back the close button with a crisp, compact layout */
+    #close-menu {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        padding: 4px !important; /* Smaller padding so it fits neatly */
+        border-radius: 9999px;
+    }
+
+}
+/* Target the sidebar and its contents when dark mode is active */
+.dark #sidebar {
+    background-color: #111827 !important; /* Tailwind's gray-900 */
+    border-color: #1f2937 !important;     /* Tailwind's gray-800 */
+}
+
+/* Brand Text: RESCUE */
+.dark #sidebar .brand-rescue {
+    color: #f3f4f6 !important; /* Tailwind's gray-100 */
+}
+
+/* Section Headings: GENERAL and MANAGEMENT */
+.dark #sidebar p.text-gray-400 {
+    color: #9ca3af !important; /* Tailwind's gray-400 */
+}
+
+/* Inactive Nav Links (Text & Icons) */
+.dark #sidebar .nav-link {
+    color: #9ca3af !important; /* Tailwind's gray-400 */
+}
+
+.dark #sidebar .nav-link:hover {
+    background-color: #1f2937 !important; /* Tailwind's gray-800 hover effect */
+    color: #ffffff !important;
+}
+
+/* Active Nav Link (Currently "Overview") */
+.dark #sidebar .sidebar-active {
+    background-color: #1f2937 !important; /* Dark container for active link */
+    color: #ffffff !important;
+}
+
+/* Divider Line above Settings */
+.dark #sidebar .border-gray-100 {
+    border-color: #1f2937 !important;
+}
+
+/* Close Menu Button on Mobile */
+.dark #close-menu {
+    color: #9ca3af !important;
+}
+.dark #close-menu:hover {
+    background-color: #1f2937 !important;
+}
+
+/* Logout Button Hover Effect */
+.dark #sidebar .mt-auto button:hover {
+    background-color: rgba(239, 68, 68, 0.1) !important; /* Subtle red tint on dark background */
+}
+/* ==========================================
+   DASHBOARD OVERVIEW DARK MODE OVERRIDES
+   ========================================== */
+
+/* 1. Page Background & Title Headers */
+.dark #page-overview {
+    background-color: #0c111a !important; /* Tailwind slate-900 */
+    color: #f8fafc !important;            /* Tailwind slate-50 */
+}
+
+.dark #page-overview h2,
+.dark #page-overview h4 {
+    color: #f1f5f9 !important;            /* Crisp off-white text for main headings */
+}
+
+.dark #page-overview p.text-gray-500 {
+    color: #94a3b8 !important;            /* Muted slate-400 subtext */
+}
+
+/* 2. Top "New Intake" Button */
+.dark #page-overview button.bg-\[\#1E3A34\] {
+    background-color: #10b981 !important; /* Vibrant emerald green for visibility in dark mode */
+    box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.2) !important;
+}
+
+/* 3. Welcome Banner Card ("Good Morning, Sarah!") */
+.dark #page-overview .bg-\[\#1E3A34\] {
+    background-color: #0b0d10 !important; /* Deep slate-800 backdrop */
+    border: 1px solid #020303 !important;  /* Subtle slate-700 border framework */
+}
+
+.dark #page-overview .text-emerald-100 {
+    color: #cbd5e1 !important;            /* Soft gray description text */
+}
+
+/* 4. Stat Grid Cards */
+.dark #page-overview .grid > div {
+    background-color: #0e1115 !important; /* Deep slate-800 dashboard cards */
+    border-color: #101215 !important;     /* Slate-700 borders */
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* 5. Icon Wrapper Background Elements inside Stat Cards */
+.dark #page-overview .bg-blue-50     { background-color: rgba(59, 130, 246, 0.15) !important; }
+.dark #page-overview .bg-emerald-50  { background-color: rgba(16, 185, 129, 0.15) !important; }
+.dark #page-overview .bg-amber-50    { background-color: rgba(245, 158, 11, 0.15) !important; }
+.dark #page-overview .bg-rose-50     { background-color: rgba(244, 63, 94, 0.15) !important; }
+.dark #page-overview .bg-indigo-50   { background-color: rgba(99, 102, 241, 0.15) !important; }
+
+/* 6. Text Accent Labels Inside Cards */
+.dark #page-overview .text-blue-600    { color: #60a5fa !important; }
+.dark #page-overview .text-emerald-600 { color: #34d399 !important; }
+.dark #page-overview .text-amber-600   { color: #fbbf24 !important; }
+.dark #page-overview .text-rose-600    { color: #fb7185 !important; }
+
+/* 7. Team Avatar Ring Borders */
+.dark #page-overview .flex.-space-x-2 div {
+    border-color: #11141a !important;    /* Blends seamlessly with dark card background */
+}
+/* ==========================================
+   ANIMAL RECORDS TABLE DARK MODE OVERRIDES
+   ========================================== */
+
+/* 1. Main Page Header */
+.dark #page-animals h2 {
+    color: #f1f5f9 !important; /* Crisp slate off-white */
+}
+
+/* 2. Table Main Container Box */
+.dark #page-animals .bg-white {
+    background-color: #0b0e13 !important; /* Deep slate-800 backdrop */
+    border-color: #334155 !important;     /* Slate-700 framework dividers */
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* 3. Table Header Bar (Animal, Breed, Status row) */
+.dark #page-animals thead.bg-gray-50 {
+    background-color: #111827 !important; /* Darker charcoal tone for the header band */
+    border-color: #334155 !important;
+}
+
+.dark #page-animals thead th {
+    color: #94a3b8 !important; /* Muted gray tracking text */
+}
+
+/* 4. Table Body Typography and Grid Lines */
+.dark #page-animals tbody.divide-y > tr {
+    border-bottom: 1px solid #0c0e10 !important; /* Cleaner alternative to light borders */
+}
+
+.dark #page-animals td.font-bold {
+    color: #f8fafc !important; /* Vibrant white for pet names */
+}
+
+.dark #page-animals td.text-gray-500 {
+    color: #cbd5e1 !important; /* Brightened up text for animal breeds */
+}
+
+/* 5. Colored Status Badges ("Available", "Medical Hold", "Adopted") */
+/* Green Badge: Available */
+.dark #page-animals .bg-green-50 {
+    background-color: rgba(16, 185, 129, 0.15) !important; /* Soft transparent green glow */
+    color: #34d399 !important;                             /* Crisp emerald text */
+}
+
+/* Amber Badge: Medical Hold */
+.dark #page-animals .bg-amber-50 {
+    background-color: rgba(245, 158, 11, 0.15) !important;  /* Soft transparent amber glow */
+    color: #fbbf24 !important;                              /* Amber text */
+}
+
+/* Blue Badge: Adopted */
+.dark #page-animals .bg-blue-50 {
+    background-color: rgba(59, 130, 246, 0.15) !important;  /* Soft transparent blue glow */
+    color: #60a5fa !important;                              /* Bright blue text */
+}
+/* ==========================================
+   VOLUNTEER ROSTER DARK MODE OVERRIDES
+   ========================================== */
+
+/* 1. Main Page Header */
+.dark #page-volunteers h2 {
+    color: #f1f5f9 !important; /* Off-white title */
+}
+
+/* 2. Primary Card Enclosures (Recent Activity & Medical Roster) */
+.dark #page-volunteers .bg-white {
+    background-color: #10131a !important; /* Deep slate-800 card bodies */
+    border-color: #334155 !important;     /* Slate-700 framework dividers */
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* 3. Typography: Card Titles & Action Text */
+.dark #page-volunteers h3.text-slate-800 {
+    color: #f8fafc !important; /* Bold headers in crisp white */
+}
+
+.dark #page-volunteers button.border-\[\#C19A4B\] {
+    color: #dfb76c !important;        /* Shift muted gold text lighter for contrast */
+    border-color: #dfb76c !important; /* Matching underline */
+}
+
+/* 4. Text Content & Relative Timestamps */
+.dark #page-volunteers p.text-slate-800 {
+    color: #f1f5f9 !important; /* Brightened up activity/animal names */
+}
+
+.dark #page-volunteers p.text-gray-400 {
+    color: #cbd5e1 !important; /* Readable descriptive subtext */
+}
+
+.dark #page-volunteers p.text-gray-300 {
+    color: #94a3b8 !important; /* Muted slate-400 for timestamps */
+}
+
+/* 5. Left Circular Activity Icon Containers */
+.dark #page-volunteers .bg-emerald-50 {
+    background-color: rgba(16, 185, 129, 0.15) !important; /* Translucent green backplate */
+}
+.dark #page-volunteers .bg-blue-50 {
+    background-color: rgba(59, 130, 246, 0.15) !important;  /* Translucent blue backplate */
+}
+
+/* 6. Medical Roster List Item Containers */
+.dark #page-volunteers .bg-gray-50 {
+    background-color: #0c1018 !important; /* Dark charcoal rows */
+}
+
+/* Hover States for Roster Items */
+.dark #page-volunteers .hover\:bg-rose-50\/50:hover {
+    background-color: rgba(244, 63, 94, 0.12) !important; /* Delicate glowing red hover row */
+}
+
+.dark #page-volunteers .hover\:bg-emerald-50\/50:hover {
+    background-color: rgba(16, 185, 129, 0.12) !important; /* Delicate glowing green hover row */
+}
+
+/* 7. Inner Letter Avatar Box Frameworks (B / L badges) */
+.dark #page-volunteers .bg-gray-50 .bg-white {
+    background-color: #10151c !important; /* Dark card inner layers */
+    border-color: #334155 !important;
+    color: #dfb76c !important;            /* Fallback font styling gets a clean accent pop */
+}
+
+/* Status Urgency Text Layers */
+.dark #page-volunteers .text-rose-600 { color: #fb7185 !important; }
+.dark #page-volunteers .text-emerald-600 { color: #34d399 !important; }
+/* ==========================================
+   MEDICAL SUPPLIES DARK MODE OVERRIDES
+   ========================================== */
+
+/* 1. Main Page Header text labels */
+.dark #page-supplies h2 {
+    color: #f1f5f9 !important; /* Crisp off-white */
+}
+
+.dark #page-supplies p.text-gray-500 {
+    color: #94a3b8 !important; /* Muted slate sub-label */
+}
+
+/* 2. Top "Request Restock" Button Override */
+.dark #page-supplies button.bg-\[\#1E3A34\] {
+    background-color: #10b981 !important; /* Emerald green button for crisp visibility */
+    box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.2) !important;
+}
+
+/* 3. Global Card & Row Wrapper Backplates */
+.dark #page-supplies .bg-white {
+    background-color: #0e1117 !important; /* Deep slate-800 surfaces */
+    border-color: #334155 !important;     /* Slate-700 structural dividers */
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* 4. Text Contents inside Content Cards */
+.dark #page-supplies h3.text-slate-800,
+.dark #page-supplies p.text-slate-800 {
+    color: #f8fafc !important; /* Pure white for titles/supply item labels */
+}
+
+.dark #page-supplies p.text-gray-400 {
+    color: #cbd5e1 !important; /* Brightened up gray text for metadata */
+}
+
+/* 5. Inventory Summary Status Header Elements */
+.dark #page-supplies .bg-emerald-50 {
+    background-color: rgba(16, 185, 129, 0.15) !important; /* Translucent green icon badge background */
+    color: #34d399 !important;
+}
+
+/* 6. Individual Asset Row Inner Tokens (A1, S1, M3 labels) */
+.dark #page-supplies .bg-gray-50 {
+    background-color: #111827 !important; /* Charcoal black background for indicators */
+    color: #dfb76c !important;            /* Muted gold font accent color */
+}
+
+/* 7. Inline Status Action Badges ("In Stock" / "Low Stock") */
+/* Green Badge: In Stock */
+.dark #page-supplies .bg-green-50 {
+    background-color: rgba(16, 185, 129, 0.15) !important;
+    color: #34d399 !important;
+}
+
+/* Red Badge: Low Stock / Critical Supply Row */
+.dark #page-supplies .bg-rose-50 {
+    background-color: rgba(244, 63, 94, 0.15) !important;
+    color: #fb7185 !important;
+}
+.dark #page-supplies .text-rose-400 {
+    color: #fb7185 !important; /* Brightens sub-label text specifically on low stock alerts */
+}
+
+/* 8. Card Boundary Hover State Interactions */
+.dark #page-supplies .group:hover {
+    background-color: #24334d !important; /* Slightly lighter tinted blue feedback background */
+}
+.dark #page-supplies .hover\:border-\[\#1E3A34\]:hover {
+    border-color: #10b981 !important; /* Switches hover outline focus to emerald green */
+}
+.dark #page-supplies .hover\:border-rose-200:hover {
+    border-color: #f43f5e !important; /* Switches hover outline focus to deep rose crimson */
+}
+/* ==========================================
+   DONOR DATABASE DARK MODE OVERRIDES
+   ========================================== */
+
+/* 1. Main Page Header */
+.dark #page-donors h2 {
+    color: #f1f5f9 !important; /* Off-white title text */
+}
+
+.dark #page-donors p.text-gray-500 {
+    color: #94a3b8 !important; /* Muted slate subtext */
+}
+
+/* 2. Top "Log New Donation" Button */
+.dark #page-donors button.bg-\[\#C19A4B\] {
+    background-color: #d4af37 !important; /* Vibrant golden tone for high visibility */
+    box-shadow: 0 10px 15px -3px rgba(212, 175, 55, 0.15) !important;
+    color: #111827 !important; /* Dark text on gold background for perfect contrast */
+}
+
+/* 3. Monthly Metrics Summary Banner Box */
+.dark #page-donors .bg-\[\#C19A4B\] {
+    background-color: #0d1016 !important; /* Deep slate-800 card plate */
+    border: 1px solid #334155 !important;  /* Slate-700 framework border */
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3) !important;
+}
+
+.dark #page-donors .bg-\[\#C19A4B\] h3 {
+    color: #94a3b8 !important; /* Soft gray for metric heading label */
+}
+
+.dark #page-donors .bg-\[\#C19A4B\] p.text-5xl {
+    color: #dfb76c !important; /* Highlight gold color for major dollar balance */
+}
+
+/* 4. List Items & Progress Bar Card Containers */
+.dark #page-donors .flex-col.gap-4 > div.bg-white {
+    background-color: #0c1015 !important; /* Deep slate-800 dashboard row blocks */
+    border-color: #334155 !important;     /* Slate-700 borders */
+}
+
+/* Row Item Title Styling */
+.dark #page-donors p.text-slate-800,
+.dark #page-donors div.text-right p.text-slate-800 {
+    color: #f1f5f9 !important; /* Off-white text clarity for donor titles */
+}
+
+.dark #page-donors p.text-gray-400 {
+    color: #cbd5e1 !important; /* Crisp description layout typography */
+}
+
+/* 5. Left Circular Icon Container Background Swaps */
+.dark #page-donors .bg-amber-50  { background-color: rgba(245, 158, 11, 0.15) !important; }
+.dark #page-donors .bg-blue-50   { background-color: rgba(59, 130, 246, 0.15) !important; }
+.dark #page-donors .bg-slate-50  { background-color: rgba(148, 163, 184, 0.15) !important; color: #f1f5f9 !important; }
+.dark #page-donors .bg-gray-50   { background-color: rgba(156, 163, 175, 0.15) !important; }
+
+/* Icon Accent Colors */
+.dark #page-donors .text-\[\#C19A4B\] { color: #dfb76c !important; }
+.dark #page-donors .text-blue-600    { color: #60a5fa !important; }
+.dark #page-donors .text-emerald-600 { color: #34d399 !important; }
+.dark #page-donors .text-amber-500   { color: #fbbf24 !important; }
+
+/* 6. Pill Component Badges (Sponsor & Pending Status Tags) */
+/* Sponsor Tag */
+.dark #page-donors span.bg-amber-50 {
+    background-color: rgba(245, 158, 11, 0.15) !important;
+    color: #fbbf24 !important;
+}
+
+/* Pending Tag */
+.dark #page-donors span.bg-gray-50 {
+    background-color: rgba(156, 163, 175, 0.15) !important;
+    color: #9ca3af !important;
+}
+/* ==========================================
+   SETTINGS SECTION DARK MODE OVERRIDES
+   ========================================== */
+
+/* 1. Main Page Header text */
+.dark #page-settings h2 {
+    color: #f1f5f9 !important; /* Off-white main title */
+}
+
+.dark #page-settings p.text-gray-500 {
+    color: #94a3b8 !important; /* Muted slate subtitle text */
+}
+
+/* 2. Content Box Panels (Profile Card, Preferences, Security) */
+.dark #page-settings .bg-white {
+    background-color: #0e1116 !important; /* Deep slate-800 component plates */
+    border-color: #334155 !important;     /* Slate-700 framework boundaries */
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Internal Card Dividers */
+.dark #page-settings .border-b.border-gray-50 {
+    border-color: #334155 !important;
+}
+
+/* 3. Typography Labels & Headings */
+.dark #page-settings h3.text-slate-800 {
+    color: #f8fafc !important; /* Header items in vibrant white */
+}
+
+.dark #page-settings p.text-slate-800,
+.dark #page-settings span.text-slate-700 {
+    color: #f1f5f9 !important; /* Primary text descriptions */
+}
+
+.dark #page-settings label.text-gray-400,
+.dark #page-settings p.text-gray-400 {
+    color: #cbd5e1 !important; /* Text inputs & secondary instructions */
+}
+
+/* 4. Form Text Inputs & Background Tracks */
+.dark #page-settings .bg-gray-50 {
+    background-color: #0d121e !important; /* Dark charcoal tone for rows and inputs */
+    border-color: #334155 !important;
+    color: #f1f5f9 !important;
+}
+
+/* Text Input Focus State Rings */
+.dark #page-settings input:focus {
+    border-color: #10b981 !important; /* Glow accent shift on interaction */
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25) !important;
+}
+
+/* Profile Photo Camera Button Override */
+.dark #page-settings .relative button.bg-white {
+    background-color: #0c111c !important;
+    border-color: #334155 !important;
+    color: #34d399 !important; /* Emerald camera icon */
+}
+
+/* 5. Preference Toggle Options (Icons & Switch Components) */
+.dark #page-settings .bg-gray-50 .bg-white {
+    background-color: #1e293b !important; /* Internal square badges housing icon sets */
+    color: #34d399 !important;            /* Emerald icon color */
+}
+
+/* Toggle Switch Track (Off State) */
+.dark #page-settings .bg-gray-200 {
+    background-color: #4b5563 !important; /* Clearer slate-600 background for unselected states */
+}
+
+/* Toggle Switch Track (Active/Checked State) */
+.dark #page-settings .peer-checked\:bg-\[\#1E3A34\] {
+    background-color: #10b981 !important; /* Switch shifts to crisp emerald green */
+}
+
+
+
+/* Save All Changes Button styling layer */
+.dark #page-settings button.bg-\[\#1E3A34\] {
+    background-color: #10b981 !important; /* Clean green visibility */
+    color: #ffffff !important;
+    box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.25) !important;
+}
+
+    </style>
+</head>
+<body class="flex h-screen text-slate-700">
+
+    <aside id="sidebar" class="fixed inset-y-0 left-0 w-full lg:w-64 lg:static bg-white border-r border-gray-200 flex flex-col h-full px-4 py-6 transform -translate-x-full lg:translate-x-0">
+        
+        <div class="flex justify-between items-center lg:hidden mb-6">
+            <button id="close-menu" class="p-2 text-gray-500 hover:bg-gray-100 rounded-full">
+                <i data-lucide="x" class="w-8 h-8"></i>
+            </button>
+        </div>
+
+      <div class="sidebar-logo px-4 pt-2 pb-0 mb-2">
+    <a href="index.html" class="logo-wrap flex items-center gap-2 no-underline">
+        <i class="fas fa-heart-pulse text-[#C19A4B] text-2xl"></i>
+        
+        <div class="logo-text">
+            <h1 class="brand-name flex items-center m-0">
+                <span class="brand-rescue font-black text-xl tracking-tighter">RESCUE</span>
+                <span class="text-[#C19A4B] font-medium text-xl ml-0">HEART</span>
+            </h1>
+        </div>
+    </a>
+</div>
+        <nav class="flex-1 space-y-6 overflow-y-auto">
+            <div>
+                <p class="text-[10px] font-bold text-gray-400 uppercase mb-3 px-2 tracking-widest">General</p>
+                <a href="#" onclick="showPage('overview', this)" class="nav-link sidebar-active flex items-center gap-3 px-3 py-2.5 text-sm font-semibold transition-all">
+                    <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Overview
+                </a>
+                <a href="#" onclick="showPage('animals', this)" class="nav-link flex items-center gap-3 px-3 py-2.5 text-gray-500 hover:bg-gray-50 text-sm font-semibold transition-all">
+                    <i data-lucide="dog" class="w-4 h-4"></i> Animal Records
+                </a>
+            </div>
+
+            <div>
+                <p class="text-[10px] font-bold text-gray-400 uppercase mb-3 px-2 tracking-widest">Management</p>
+                <a href="#" onclick="showPage('volunteers', this)" class="nav-link flex items-center gap-3 px-3 py-2.5 text-gray-500 hover:bg-gray-50 text-sm font-semibold transition-all">
+                    <i data-lucide="users" class="w-4 h-4"></i> Volunteer Roster
+                </a>
+                <a href="#" onclick="showPage('supplies', this)" class="nav-link flex items-center gap-3 px-3 py-2.5 text-gray-500 hover:bg-gray-50 text-sm font-semibold transition-all">
+                    <i data-lucide="package" class="w-4 h-4"></i> Medical Supplies
+                </a>
+                <a href="#" onclick="showPage('donors', this)" class="nav-link flex items-center gap-3 px-3 py-2.5 text-gray-500 hover:bg-gray-50 text-sm font-semibold transition-all">
+                    <i data-lucide="heart" class="w-4 h-4"></i> Donor Database
+                </a>
+            </div>
+
+            <div class="pt-4 border-t border-gray-100">
+                <a href="#" onclick="showPage('settings', this)" class="nav-link flex items-center gap-3 px-3 py-2.5 text-gray-500 hover:bg-gray-50 text-sm font-semibold transition-all">
+                    <i data-lucide="settings" class="w-4 h-4"></i> Settings
+                </a>
+            </div>
+        </nav>
+
+        <div class="mt-auto pt-6">
+    <button 
+        onclick="window.location.href='login.html'" 
+        class="flex items-center gap-3 px-3 py-3 w-full text-red-600 font-bold text-sm hover:bg-red-50 rounded-xl transition-colors">
+        <i data-lucide="log-out" class="w-4 h-4"></i> Logout
+    </button>
+</div>
+    </aside>
+
+    <div class="flex-1 flex flex-col h-screen overflow-hidden">
+        
+        <header class="h-20 bg-white border-b border-gray-200 flex items-center justify-between px-6 lg:px-10 flex-shrink-0 z-10">
+            <div class="flex items-center gap-4">
+                <button id="menu-btn" class="lg:hidden p-2 bg-gray-50 rounded-lg text-slate-600">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+                <div id="search-container" class="relative flex items-center">
+                    <i data-lucide="search" id="search-icon" class="absolute left-3 w-4 h-4 text-gray-400 cursor-pointer"></i>
+                    <input type="text" placeholder="Search records..." class="w-full pl-10 pr-4 py-2 bg-transparent rounded-lg text-sm focus:outline-none">
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <button id="rtl-toggle" class="px-3 py-1.5 text-[10px] font-black bg-gray-100 rounded-md hover:bg-gray-200">RTL</button>
+                <button id="dark-mode-toggle" class="p-2 bg-gray-50 rounded-lg hover:bg-gray-200 transition-colors">
+                    <i data-lucide="moon" class="w-5 h-5 text-gray-500"></i>
+                </button>
+                <div class="h-10 w-[1px] bg-gray-200 mx-2"></div>
+                <div class="flex items-center gap-3">
+                    <div class="text-right hidden sm:block">
+                        <p class="text-xs font-bold">Admin Sarah</p>
+                        <p class="text-[10px] text-gray-400">Head Coordinator</p>
+                    </div>
+                    <div class="w-10 h-10 bg-[#C19A4B] text-white rounded-full flex items-center justify-center font-bold text-xs ring-4 ring-[#C19A4B]/10">SJ</div>
+                </div>
+            </div>
+        </header>
+
+<main class="flex-1 overflow-y-auto p-6 lg:p-10 bg-[#F3F4F6]">
+    
+    <div id="page-overview" class="page-content active">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between mb-8 gap-4">
+            <div>
+                <h2 class="text-3xl font-black text-slate-800">Overview</h2>
+                <p class="text-gray-500 text-sm">Dashboard / Home</p>
+            </div>
+            <button class="bg-[#1E3A34] text-white px-6 py-2.5 rounded-xl text-sm font-bold shadow-lg shadow-[#1E3A34]/20">+ New Intake</button>
+        </div>
+
+        <div class="bg-[#1E3A34] text-white p-10 rounded-[2rem] relative overflow-hidden mb-10">
+            <div class="relative z-10">
+                <h3 class="text-4xl font-bold mb-3">Good Morning, Sarah!</h3>
+                <p class="text-emerald-100 opacity-80 max-w-md">There are 3 pending animal rescue requests that need your immediate approval this morning.</p>
+            </div>
+            <i class="fas fa-paw absolute -right-10 -bottom-10 text-[15rem] opacity-5 rotate-12"></i>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 mb-8">
+            <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm transition-transform hover:scale-[1.02]">
+                <div class="w-10 h-10 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center mb-4">
+                    <i data-lucide="clock" class="w-5 h-5"></i>
+                </div>
+                <p class="text-gray-500 text-[10px] font-bold uppercase tracking-widest">Pending Intakes</p>
+                <h4 class="text-3xl font-black mt-1 text-slate-800">14</h4>
+                <p class="text-blue-600 text-[10px] font-bold mt-2">↑ 2 since yesterday</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm transition-transform hover:scale-[1.02]">
+                <div class="w-10 h-10 bg-emerald-50 text-emerald-600 rounded-lg flex items-center justify-center mb-4">
+                    <i data-lucide="activity" class="w-5 h-5"></i>
+                </div>
+                <p class="text-gray-500 text-[10px] font-bold uppercase tracking-widest">Active Rescues</p>
+                <h4 class="text-3xl font-black mt-1 text-slate-800">28</h4>
+                <p class="text-emerald-600 text-[10px] font-bold mt-2">85% Capacity</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm transition-transform hover:scale-[1.02]">
+                <div class="w-10 h-10 bg-amber-50 text-amber-600 rounded-lg flex items-center justify-center mb-4">
+                    <i data-lucide="home" class="w-5 h-5"></i>
+                </div>
+                <p class="text-gray-500 text-[10px] font-bold uppercase tracking-widest">Ready for Home</p>
+                <h4 class="text-3xl font-black mt-1 text-slate-800">09</h4>
+                <p class="text-amber-600 text-[10px] font-bold mt-2">3 New listings</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm transition-transform hover:scale-[1.02]">
+                <div class="w-10 h-10 bg-rose-50 text-rose-600 rounded-lg flex items-center justify-center mb-4">
+                    <i data-lucide="heart" class="w-5 h-5"></i>
+                </div>
+                <p class="text-gray-500 text-[10px] font-bold uppercase tracking-widest">Total Donations</p>
+                <h4 class="text-3xl font-black mt-1 text-slate-800">$4.2k</h4>
+                <p class="text-rose-600 text-[10px] font-bold mt-2">Goal: $5,000</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm transition-transform hover:scale-[1.02]">
+                <div class="w-10 h-10 bg-indigo-50 text-indigo-600 rounded-lg flex items-center justify-center mb-4">
+                    <i data-lucide="users" class="w-5 h-5"></i>
+                </div>
+                <p class="text-gray-500 text-[10px] font-bold uppercase tracking-widest">On-Duty Team</p>
+                <h4 class="text-3xl font-black mt-1 text-slate-800">12</h4>
+                <div class="flex -space-x-2 mt-2">
+                    <div class="w-5 h-5 rounded-full bg-slate-200 border border-white"></div>
+                    <div class="w-5 h-5 rounded-full bg-slate-300 border border-white"></div>
+                    <div class="w-5 h-5 rounded-full bg-slate-400 border border-white"></div>
+                    <span class="text-[9px] text-gray-400 ml-3 self-center">+9 more</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex flex-col gap-8">
+            <div class="bg-white p-8 rounded-[2rem] border border-gray-100 shadow-sm relative overflow-hidden group">
+                <div class="flex flex-col md:flex-row gap-8 items-center">
+                    <div class="w-32 h-32 md:w-40 md:h-40 bg-gray-100 rounded-[1.5rem] flex-shrink-0 flex items-center justify-center border-4 border-gray-50">
+                        <i data-lucide="dog" class="w-16 h-16 text-gray-300"></i>
+                    </div>
+                    <div class="flex-1 text-center md:text-left">
+                        <span class="text-[10px] font-black text-[#C19A4B] uppercase tracking-widest bg-amber-50 px-3 py-1 rounded-full">Longest Resident</span>
+                        <h3 class="text-2xl font-black text-slate-800 mt-2">Meet Barnaby</h3>
+                        <p class="text-sm text-gray-500 mt-1 max-w-md">Barnaby has been with us for 120 days. He's a senior Beagle looking for a quiet home.</p>
+                    </div>
+                    <button class="bg-[#1E3A34] text-white px-6 py-3 rounded-xl text-sm font-bold hover:bg-[#162b26] transition-colors">
+                        Promote Profile
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-[2rem] border border-gray-100 shadow-sm flex items-center gap-5">
+                    <div class="w-14 h-14 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center flex-shrink-0">
+                        <i data-lucide="user-check" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest">On-Duty Shift Lead</p>
+                        <h4 class="text-lg font-black text-slate-800">Marcus Richardson</h4>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-[2rem] border border-gray-100 shadow-sm flex items-center gap-5">
+                    <div class="w-14 h-14 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center flex-shrink-0">
+                        <i data-lucide="target" class="w-6 h-6"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Daily Intake Goal</p>
+                        <div class="w-full bg-gray-100 h-1.5 rounded-full overflow-hidden mt-2">
+                            <div class="bg-emerald-500 h-full" style="width: 80%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="page-animals" class="page-content hidden">
+        <h2 class="text-3xl font-black mb-8">Animal Records</h2>
+        <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+            <table class="w-full text-left min-w-[600px]">
+                <thead class="bg-gray-50 border-b border-gray-100 text-[11px] uppercase font-black text-gray-400">
+                    <tr>
+                        <th class="px-8 py-5">Animal</th>
+                        <th class="px-8 py-5">Breed</th>
+                        <th class="px-8 py-5">Status</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                    <tr>
+                        <td class="px-8 py-5 font-bold">Oliver</td>
+                        <td class="px-8 py-5 text-gray-500">Golden Retriever</td>
+                        <td class="px-8 py-5"><span class="px-3 py-1 bg-green-50 text-green-700 text-[10px] font-bold rounded-full">Available</span></td>
+                    </tr>
+                    <tr>
+                        <td class="px-8 py-5 font-bold">Luna</td>
+                        <td class="px-8 py-5 text-gray-500">Siamese Cat</td>
+                        <td class="px-8 py-5"><span class="px-3 py-1 bg-amber-50 text-amber-700 text-[10px] font-bold rounded-full">Medical Hold</span></td>
+                    </tr>
+                    <tr>
+                        <td class="px-8 py-5 font-bold">Bella</td>
+                        <td class="px-8 py-5 text-gray-500">Beagle</td>
+                        <td class="px-8 py-5"><span class="px-3 py-1 bg-green-50 text-green-700 text-[10px] font-bold rounded-full">Available</span></td>
+                    </tr>
+                    <tr>
+                        <td class="px-8 py-5 font-bold">Max</td>
+                        <td class="px-8 py-5 text-gray-500">German Shepherd</td>
+                        <td class="px-8 py-5"><span class="px-3 py-1 bg-blue-50 text-blue-700 text-[10px] font-bold rounded-full">Adopted</span></td>
+                    </tr>
+                    <tr>
+                        <td class="px-8 py-5 font-bold">Milo</td>
+                        <td class="px-8 py-5 text-gray-500">Tabby Cat</td>
+                        <td class="px-8 py-5"><span class="px-3 py-1 bg-green-50 text-green-700 text-[10px] font-bold rounded-full">Available</span></td>
+                    </tr>
+                    <tr>
+                        <td class="px-8 py-5 font-bold">Daisy</td>
+                        <td class="px-8 py-5 text-gray-500">Labrador</td>
+                        <td class="px-8 py-5"><span class="px-3 py-1 bg-amber-50 text-amber-700 text-[10px] font-bold rounded-full">Medical Hold</span></td>
+                    </tr>
+                    <tr>
+                        <td class="px-8 py-5 font-bold">Charlie</td>
+                        <td class="px-8 py-5 text-gray-500">Persian Cat</td>
+                        <td class="px-8 py-5"><span class="px-3 py-1 bg-blue-50 text-blue-700 text-[10px] font-bold rounded-full">Adopted</span></td>
+                    </tr>
+                    <tr>
+                        <td class="px-8 py-5 font-bold">Cooper</td>
+                        <td class="px-8 py-5 text-gray-500">Border Collie</td>
+                        <td class="px-8 py-5"><span class="px-3 py-1 bg-green-50 text-green-700 text-[10px] font-bold rounded-full">Available</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="page-volunteers" class="page-content hidden">
+        <div class="section-title-outer-container">
+            <div class="section-title-inner-container mb-8">
+                <div class="heading-box-alignment-wrapper">
+                    <div class="heading-box-container">
+                        <div class="title-main-box">
+                            <div class="text-heading-wrapper">
+                                <h2 class="text-3xl font-black text-slate-800">Volunteer Roster</h2>
+                            </div>
+                        </div>
+                        <div class="subtitle-desc-box mt-1">
+                            <div class="text-paragraph-wrapper">
+                                <p class="text-sm text-gray-500 font-medium">Manage personnel coordination, task forces, and shift lifecycles.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="dashboard-split-row-block">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8 dual-columns-wrapper-layout">
+                <div class="activity-card-outer-frame">
+                    <div class="bg-white p-8 rounded-[2rem] border border-gray-100 shadow-sm interactive-activity-card">
+                        <div class="card-header-outer-row">
+                            <div class="flex justify-between items-center mb-8 activity-title-row">
+                                <div class="heading-box-div">
+                                    <div class="text-container">
+                                        <h3 class="text-xl font-black text-slate-800">Recent Activity</h3>
+                                    </div>
+                                </div>
+                                <div class="cta-link-box-div">
+                                    <div class="button-outer-wrapper">
+                                        <div class="button-inner-container">
+                                            <button class="text-[10px] font-black text-[#C19A4B] uppercase tracking-widest border-b-2 border-[#C19A4B] hover:opacity-80 transition-opacity">
+                                                View All
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="feeds-list-outer-wrapper">
+                            <div class="space-y-6 feeds-list-container-box">
+                                <div class="activity-item-row-node-1">
+                                    <div class="flex gap-4 activity-item-entry">
+                                        <div class="icon-badge-outer-box flex-shrink-0">
+                                            <div class="icon-badge-middle-container">
+                                                <div class="w-10 h-10 rounded-full bg-emerald-50 flex items-center justify-center status-icon-inner-badge">
+                                                    <div class="svg-icon-wrap">
+                                                        <i data-lucide="check-circle" class="w-5 h-5 text-emerald-600"></i>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="content-text-group-block flex-1">
+                                            <div class="title-line-box">
+                                                <div class="text-string-wrapper">
+                                                    <p class="text-sm font-bold text-slate-800">New Adoption Approved</p>
+                                                </div>
+                                            </div>
+                                            <div class="details-line-box mt-0.5">
+                                                <div class="text-string-wrapper">
+                                                    <p class="text-[11px] text-gray-400 font-medium">Oliver (Golden Retriever) has been matched with the Miller family.</p>
+                                                </div>
+                                            </div>
+                                            <div class="time-stamp-outer-wrapper mt-2">
+                                                <div class="time-stamp-middle-container">
+                                                    <div class="badge-time-inline">
+                                                        <p class="text-[9px] text-gray-300 uppercase font-black tracking-wider">2 hours ago</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="activity-item-row-node-2">
+                                    <div class="flex gap-4 activity-item-entry">
+                                        <div class="icon-badge-outer-box flex-shrink-0">
+                                            <div class="icon-badge-middle-container">
+                                                <div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center status-icon-inner-badge">
+                                                    <div class="svg-icon-wrap">
+                                                        <i data-lucide="truck" class="w-5 h-5 text-blue-600"></i>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="content-text-group-block flex-1">
+                                            <div class="title-line-box">
+                                                <div class="text-string-wrapper">
+                                                    <p class="text-sm font-bold text-slate-800">Intake Arrival</p>
+                                                </div>
+                                            </div>
+                                            <div class="details-line-box mt-0.5">
+                                                <div class="text-string-wrapper">
+                                                    <p class="text-[11px] text-gray-400 font-medium">3 new rescues arrived from the North County center.</p>
+                                                </div>
+                                            </div>
+                                            <div class="time-stamp-outer-wrapper mt-2">
+                                                <div class="time-stamp-middle-container">
+                                                    <div class="badge-time-inline">
+                                                        <p class="text-[9px] text-gray-300 uppercase font-black tracking-wider">5 hours ago</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scheduler-card-outer-frame">
+                    <div class="bg-white p-8 rounded-[2rem] border border-gray-100 shadow-sm active-shift-scheduler-card">
+                        <div class="scheduling-header-outer-container">
+                            <div class="flex justify-between items-center mb-6 scheduling-header-row">
+                                <div class="labels-headings-stack">
+                                    <div class="title-text-outer-div">
+                                        <div class="title-text-div">
+                                            <h3 class="text-xl font-black text-slate-800">Open Service Shifts</h3>
+                                        </div>
+                                    </div>
+                                    <div class="subtext-text-outer-div mt-1">
+                                        <div class="subtext-text-div">
+                                            <p class="text-xs text-gray-400 font-medium">Volunteers can sign up instantly for open rotations below.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="graphic-indicator-outer">
+                                    <div class="graphic-indicator-middle">
+                                        <div class="w-10 h-10 bg-indigo-50 flex items-center justify-center rounded-xl graphic-indicator-icon-box">
+                                            <div class="svg-wrap">
+                                                <i data-lucide="calendar-plus" class="w-5 h-5 text-indigo-600"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="shifts-list-outer-stack">
+                            <div class="space-y-4 shifts-list-wrapper-box">
+                                <div class="shift-card-node-wrapper-1">
+                                    <div class="p-5 border border-dashed border-gray-200 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50 hover:border-solid hover:border-indigo-100 transition-all shift-row-card">
+                                        <div class="shift-details-block">
+                                            <div class="shift-name-outer-container">
+                                                <div class="shift-name-wrapper">
+                                                    <p class="text-sm font-bold text-slate-800">Morning Kennel Sanitation</p>
+                                                </div>
+                                            </div>
+                                            <div class="shift-time-outer-container mt-1">
+                                                <div class="shift-time-wrapper">
+                                                    <div class="time-badge-box">
+                                                        <p class="text-[11px] text-[#C19A4B] font-bold uppercase tracking-wide">07:00 AM - 10:30 AM • Sat</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="shift-action-button-wrapper flex-shrink-0">
+                                            <div class="btn-outer-layer">
+                                                <div class="btn-container">
+                                                    <button class="bg-[#1E3A34] text-white font-bold text-[10px] uppercase tracking-wider px-4 py-2 rounded-xl hover:scale-105 shadow-md shadow-[#1E3A34]/10 transition-all">
+                                                        Claim Shift
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="shift-card-node-wrapper-2">
+                                    <div class="p-5 border border-dashed border-gray-200 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50 hover:border-solid hover:border-indigo-100 transition-all shift-row-card">
+                                        <div class="shift-details-block">
+                                            <div class="shift-name-outer-container">
+                                                <div class="shift-name-wrapper">
+                                                    <p class="text-sm font-bold text-slate-800">Evening Feeding & Meds Distribution</p>
+                                                </div>
+                                            </div>
+                                            <div class="shift-time-outer-container mt-1">
+                                                <div class="shift-time-wrapper">
+                                                    <div class="time-badge-box">
+                                                        <p class="text-[11px] text-[#C19A4B] font-bold uppercase tracking-wide">05:00 PM - 08:00 PM • Sun</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="shift-action-button-wrapper flex-shrink-0">
+                                            <div class="btn-outer-layer">
+                                                <div class="btn-container">
+                                                    <button class="bg-[#1E3A34] text-white font-bold text-[10px] uppercase tracking-wider px-4 py-2 rounded-xl hover:scale-105 shadow-md shadow-[#1E3A34]/10 transition-all">
+                                                        Claim Shift
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="scheduler-card-outer-frame w-full max-w-4xl mx-auto p-4">
+  
+  <div class="bg-white p-8 rounded-[2rem] border border-gray-100 shadow-sm active-shift-scheduler-card">
+    <div class="scheduling-header-outer-container">
+      <div class="flex justify-between items-center mb-6 scheduling-header-row">
+        <div class="labels-headings-stack">
+          <div class="title-text-outer-div">
+            <div class="title-text-div">
+              <h3 class="text-xl font-black text-slate-800">Recent Activity</h3>
+            </div>
+          </div>
+          <div class="subtext-text-outer-div mt-1">
+            <div class="subtext-text-div">
+              <p class="text-xs text-gray-400 font-medium">Real-time operational updates and logistics logging.</p>
+            </div>
+          </div>
+        </div>
+        <div class="graphic-indicator-outer">
+          <div class="graphic-indicator-middle">
+            <div class="text-[11px] text-[#C19A4B] font-bold uppercase tracking-wider hover:underline cursor-pointer">
+              View All
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="shifts-list-outer-stack">
+      <div class="space-y-4 shifts-list-wrapper-box">
+        
+        <div class="shift-card-node-wrapper-1">
+          <div class="p-5 border border-dashed border-gray-200 rounded-2xl flex items-start justify-between gap-4 hover:bg-slate-50 hover:border-solid hover:border-emerald-100 transition-all shift-row-card">
+            <div class="flex gap-4 shift-details-block">
+              <div class="w-10 h-10 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                <span class="text-emerald-600 text-xs font-bold">✓</span>
+              </div>
+              <div>
+                <div class="shift-name-outer-container">
+                  <div class="shift-name-wrapper">
+                    <p class="text-sm font-bold text-slate-800">New Adoption Approved</p>
+                  </div>
+                </div>
+                <div class="shift-time-outer-container mt-1">
+                  <div class="shift-time-wrapper">
+                    <p class="text-xs text-gray-500 font-medium">Oliver (Golden Retriever) has been matched with the Miller family.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="shift-action-button-wrapper flex-shrink-0 text-right">
+              <div class="btn-outer-layer">
+                <div class="btn-container">
+                  <span class="text-[10px] font-bold text-gray-400 uppercase tracking-wide">2 hrs ago</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="shift-card-node-wrapper-2">
+          <div class="p-5 border border-dashed border-gray-200 rounded-2xl flex items-start justify-between gap-4 hover:bg-slate-50 hover:border-solid hover:border-blue-100 transition-all shift-row-card">
+            <div class="flex gap-4 shift-details-block">
+              <div class="w-10 h-10 bg-blue-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                <span class="text-blue-600 text-xs font-bold">🚚</span>
+              </div>
+              <div>
+                <div class="shift-name-outer-container">
+                  <div class="shift-name-wrapper">
+                    <p class="text-sm font-bold text-slate-800">Intake Arrival</p>
+                  </div>
+                </div>
+                <div class="shift-time-outer-container mt-1">
+                  <div class="shift-time-wrapper">
+                    <p class="text-xs text-gray-500 font-medium">3 new rescues arrived safely from the North County transit center.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="shift-action-button-wrapper flex-shrink-0 text-right">
+              <div class="btn-outer-layer">
+                <div class="btn-container">
+                  <span class="text-[10px] font-bold text-gray-400 uppercase tracking-wide">5 hrs ago</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+<div class="scheduler-card-outer-frame w-full max-w-4xl mx-auto p-4">
+  
+  <div class="bg-white p-8 rounded-[2rem] border border-gray-100 shadow-sm active-shift-scheduler-card">
+    <div class="scheduling-header-outer-container">
+      <div class="flex justify-between items-center mb-6 scheduling-header-row">
+        <div class="labels-headings-stack">
+          <div class="title-text-outer-div">
+            <div class="title-text-div">
+              <h3 class="text-xl font-black text-slate-800">Critical Medical Supplies</h3>
+            </div>
+          </div>
+          <div class="subtext-text-outer-div mt-1">
+            <div class="subtext-text-div">
+              <p class="text-xs text-gray-400 font-medium">Monitor low inventory counts and ongoing prescription refills.</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="graphic-indicator-outer">
+          <div class="graphic-indicator-middle">
+            <div class="w-10 h-10 bg-rose-50 flex items-center justify-center rounded-xl graphic-indicator-icon-box">
+              <div class="svg-wrap">
+                <i data-lucide="package-x" class="w-5 h-5 text-rose-600"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="shifts-list-outer-stack">
+      <div class="space-y-4 shifts-list-wrapper-box">
+        
+        <div class="shift-card-node-wrapper-1">
+          <div class="p-5 border border-dashed border-gray-200 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50 hover:border-solid hover:border-rose-100 transition-all shift-row-card">
+            <div class="shift-details-block">
+              <div class="shift-name-outer-container">
+                <div class="shift-name-wrapper">
+                  <p class="text-sm font-bold text-slate-800">Canine Parvovirus Vaccines (DHPP)</p>
+                </div>
+              </div>
+              <div class="shift-time-outer-container mt-1">
+                <div class="shift-time-wrapper">
+                  <div class="time-badge-box">
+                    <p class="text-[11px] text-rose-600 font-bold uppercase tracking-wide">Only 4 vials remaining • Critical Low</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="shift-action-button-wrapper flex-shrink-0">
+              <div class="btn-outer-layer">
+                <div class="btn-container">
+                  <button class="bg-[#1E3A34] text-white font-bold text-[10px] uppercase tracking-wider px-4 py-2 rounded-xl hover:scale-105 shadow-md shadow-[#1E3A34]/10 transition-all">
+                    Order Refill
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="shift-card-node-wrapper-2">
+          <div class="p-5 border border-dashed border-gray-200 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50 hover:border-solid hover:border-amber-100 transition-all shift-row-card">
+            <div class="shift-details-block">
+              <div class="shift-name-outer-container">
+                <div class="shift-name-wrapper">
+                  <p class="text-sm font-bold text-slate-800">Amoxicillin Antibiotics (250mg)</p>
+                </div>
+              </div>
+              <div class="shift-time-outer-container mt-1">
+                <div class="shift-time-wrapper">
+                  <div class="time-badge-box">
+                    <p class="text-[11px] text-[#C19A4B] font-bold uppercase tracking-wide">12 boxes left • Reorder recommended</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="shift-action-button-wrapper flex-shrink-0">
+              <div class="btn-outer-layer">
+                <div class="btn-container">
+                  <button class="bg-[#1E3A34] text-white font-bold text-[10px] uppercase tracking-wider px-4 py-2 rounded-xl hover:scale-105 shadow-md shadow-[#1E3A34]/10 transition-all">
+                    Order Refill
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="page-supplies" class="page-content hidden">
+        <div class="actions-bar-outer-frame">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between mb-8 gap-4 actions-bar-wrapper">
+                <div class="title-label-stack-div">
+                    <div class="main-heading-outer-wrapper">
+                        <div class="main-heading-container">
+                            <h2 class="text-3xl font-black text-slate-800">Medical Supplies</h2>
+                        </div>
+                    </div>
+                    <div class="sub-heading-outer-wrapper mt-1">
+                        <div class="sub-heading-container">
+                            <p class="text-gray-500 text-sm font-medium">Real-time clinical stock management, critical levels, and replenishment pipelines.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="cta-trigger-outer-container">
+                    <div class="cta-trigger-box">
+                        <div class="action-btn-layout">
+                            <button class="bg-[#1E3A34] text-white px-6 py-3 rounded-xl text-sm font-bold shadow-lg shadow-[#1E3A34]/20 hover:scale-102 hover:opacity-95 transition-all">
+                                + Request Restock
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="notification-alert-outer-wrapper mb-8">
+            <div class="bg-white p-8 rounded-[2rem] border border-gray-100 shadow-sm notification-alert-panel">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-4 flex-container-div">
+                    <div class="alert-icon-outer flex-shrink-0">
+                        <div class="alert-icon-middle">
+                            <div class="w-14 h-14 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center alert-icon-box">
+                                <div class="svg-wrap">
+                                    <i data-lucide="shield-check" class="w-6 h-6"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="alert-text-strings-box flex-1">
+                        <div class="alert-header-string-container">
+                            <div class="alert-header-string">
+                                <h3 class="text-lg font-black text-slate-800">Inventory Status: Operational & Secure</h3>
+                            </div>
+                        </div>
+                        <div class="alert-desc-string-container mt-0.5">
+                            <div class="alert-desc-string">
+                                <p class="text-sm text-gray-500 font-medium">92% of mission-critical standard antibiotics and pharmaceutical stocks are within optimal storage thresholds.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    
+        <div class="inventory-grid-row-container w-full grid grid-cols-1 md:grid-cols-2 gap-6 my-6">
+
+    <div class="bg-white p-6 rounded-[1.5rem] border border-slate-100 shadow-sm flex flex-col justify-between min-h-[160px] inventory-card-outer">
+        <div class="flex items-start justify-between gap-4 header-data-row">
+            <div class="flex items-start gap-3 core-meta-stack">
+                <div class="w-8 h-8 bg-slate-50 flex items-center justify-center rounded-lg border border-slate-100 text-xs font-bold text-slate-500 flex-shrink-0">A1</div>
+                <div class="labels-text-group-div">
+                    <div class="item-name-heading-outer">
+                        <p class="text-sm font-black text-slate-800">Amoxicillin (500mg)</p>
+                    </div>
+                    <div class="item-meta-details-outer mt-0.5">
+                        <p class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">General Antibiotic</p>
+                    </div>
+                </div>
+            </div>
+            <span class="bg-emerald-50 text-emerald-700 text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md flex-shrink-0">In Stock</span>
+        </div>
+        <div class="mt-4 pt-4 border-t border-slate-50 flex items-center justify-between metrics-footer-row">
+            <p class="text-xs text-gray-400 font-semibold">Current Stock Level:</p>
+            <p class="text-sm font-black text-slate-800">45 Units</p>
+        </div>
+    </div>
+
+    <div class="bg-white p-6 rounded-[1.5rem] border border-slate-100 shadow-sm flex flex-col justify-between min-h-[160px] inventory-card-outer">
+        <div class="flex items-start justify-between gap-4 header-data-row">
+            <div class="flex items-start gap-3 core-meta-stack">
+                <div class="w-8 h-8 bg-slate-50 flex items-center justify-center rounded-lg border border-slate-100 text-xs font-bold text-slate-500 flex-shrink-0">M2</div>
+                <div class="labels-text-group-div">
+                    <div class="item-name-heading-outer">
+                        <p class="text-sm font-black text-slate-800">Rabies Vaccine Tiers</p>
+                    </div>
+                    <div class="item-meta-details-outer mt-0.5">
+                        <p class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Core Prophylaxis</p>
+                    </div>
+                </div>
+            </div>
+            <span class="bg-amber-50 text-amber-700 text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md flex-shrink-0">Low Stock</span>
+        </div>
+        <div class="mt-4 pt-4 border-t border-slate-50 flex items-center justify-between metrics-footer-row">
+            <p class="text-xs text-gray-400 font-semibold">Current Stock Level:</p>
+            <p class="text-sm font-black text-amber-600">08 Units</p>
+        </div>
+    </div>
+
+</div>
+<div class="inventory-vertical-stack-container w-full flex flex-col gap-4 my-4">
+
+    <div class="w-full bg-white p-6 rounded-[1.5rem] border border-slate-100 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 full-width-card-outer">
+        <div class="flex items-center gap-4 master-info-block">
+            <div class="w-8 h-8 bg-slate-50 flex items-center justify-center rounded-lg border border-slate-100 text-xs font-bold text-slate-500 flex-shrink-0">A1</div>
+            <div class="labels-text-group-div">
+                <div class="item-name-heading-outer">
+                    <p class="text-sm font-black text-slate-800">Amoxicillin (500mg)</p>
+                </div>
+                <div class="item-meta-details-outer mt-0.5">
+                    <p class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">General Antibiotic</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="flex items-center justify-between sm:justify-end gap-6 metrics-action-group">
+            <span class="bg-emerald-50 text-emerald-700 text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md">In Stock</span>
+            <div class="text-right">
+                <span class="text-[11px] text-gray-400 block">Current Stock Level:</span>
+                <span class="text-sm font-black text-slate-800">45 Units</span>
+            </div>
+        </div>
+    </div>
+
+</div>
+<div class="global-section-container-box w-full max-w-5xl mx-auto p-4 flex flex-col gap-6">
+
+    <div class="w-full bg-white p-6 rounded-[2rem] border border-slate-100 shadow-sm flex items-start gap-4 operational-status-banner-box">
+        <div class="w-10 h-10 bg-emerald-50 rounded-full flex items-center justify-center text-emerald-600 flex-shrink-0">✓</div>
+        <div>
+            <h4 class="text-base font-bold text-slate-800">Inventory Status: Operational & Secure</h4>
+            <p class="text-xs text-slate-400 mt-0.5">92% of mission-critical standard antibiotics and pharmaceutical stocks are within optimal thresholds.</p>
+        </div>
+    </div>
+
+    <div class="w-full grid grid-cols-1 md:grid-cols-2 gap-6 core-split-grid-row">
+        <div class="bg-white p-6 rounded-[1.5rem] border border-slate-100 shadow-sm flex flex-col justify-between min-h-[140px]">
+            <div class="flex justify-between items-start gap-2">
+                <div class="flex gap-3">
+                    <div class="w-8 h-8 bg-slate-50 flex items-center justify-center rounded-lg border border-slate-100 text-xs font-bold text-slate-500">A1</div>
+                    <div class="labels-text-group-div">
+                        <p class="text-sm font-black text-slate-800">Amoxicillin (500mg)</p>
+                        <p class="text-[10px] text-gray-400 font-bold uppercase tracking-wider mt-0.5">General Antibiotic</p>
+                    </div>
+                </div>
+                <span class="bg-emerald-50 text-emerald-700 text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md">In Stock</span>
+            </div>
+            <div class="mt-4 pt-4 border-t border-slate-50 flex justify-between items-center">
+                <span class="text-xs text-gray-400 font-semibold">Current Stock Level:</span>
+                <span class="text-sm font-black text-slate-800">45 Units</span>
+            </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-[1.5rem] border border-slate-100 shadow-sm flex flex-col justify-between min-h-[140px]">
+            <div class="flex justify-between items-start gap-2">
+                <div class="flex gap-3">
+                    <div class="w-8 h-8 bg-slate-50 flex items-center justify-center rounded-lg border border-slate-100 text-xs font-bold text-slate-500">M2</div>
+                    <div class="labels-text-group-div">
+                        <p class="text-sm font-black text-slate-800">Rabies Vaccine Tiers</p>
+                        <p class="text-[10px] text-gray-400 font-bold uppercase tracking-wider mt-0.5">Core Prophylaxis</p>
+                    </div>
+                </div>
+                <span class="bg-amber-50 text-amber-700 text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md">Low Stock</span>
+            </div>
+            <div class="mt-4 pt-4 border-t border-slate-50 flex justify-between items-center">
+                <span class="text-xs text-gray-400 font-semibold">Current Stock Level:</span>
+                <span class="text-sm font-black text-amber-600">08 Units</span>
+            </div>
+        </div>
+    </div>
+
+</div>
+    </div>
+
+    <div id="page-donors" class="page-content hidden">
+        <div class="section-header-bar-donors-outer">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between mb-8 gap-4 section-header-bar-donors">
+                <div class="title-grouping-wrapper-stack">
+                    <div class="title-container-outer">
+                        <div class="title-container-div">
+                            <h2 class="text-3xl font-black text-slate-800">Donor Database</h2>
+                        </div>
+                    </div>
+                    <div class="subtitle-container-outer mt-1">
+                        <div class="subtitle-container-div">
+                            <p class="text-gray-500 text-sm font-medium">Financial audit logs, philanthropic pipelines, and funding parameters.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="cta-action-button-outer-container">
+                    <div class="cta-action-button-container">
+                        <div class="btn-flex-wrapper">
+                            <button class="bg-[#C19A4B] text-white px-6 py-3 rounded-xl text-sm font-bold shadow-lg shadow-[#C19A4B]/20 hover:scale-102 hover:opacity-95 transition-all">
+                                + Log New Donation
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ledger-summary-hero-outer-frame mb-8">
+            <div class="bg-[#C19A4B] text-white p-10 rounded-[2rem] relative overflow-hidden shadow-xl shadow-[#C19A4B]/10 ledger-summary-hero-card">
+                <div class="relative z-10 internal-text-content-box">
+                    <div class="metric-label-heading-outer-wrapper">
+                        <div class="metric-label-heading-wrapper">
+                            <h3 class="text-xl font-bold opacity-90">Total Capital Raised This Quarter</h3>
+                        </div>
+                    </div>
+                    <div class="metric-giant-digits-outer-wrapper mt-3">
+                        <div class="metric-giant-digits-wrapper">
+                            <p class="text-5xl font-black tracking-tight">$12,450.00</p>
+                        </div>
+                    </div>
+                    <div class="badge-row-layout-outer mt-6">
+                        <div class="flex gap-4 badge-row-layout-container">
+                            <div class="badge-item-node-box">
+                                <div class="badge-inline-pill bg-white/20 px-3 py-1 rounded-lg">
+                                    <div class="text-span-wrapper">
+                                        <span class="text-[10px] font-black uppercase tracking-widest text-white">↑ 12% vs Historical Baseline</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="background-vector-outer">
+                    <div class="background-vector-icon-box-wrapper">
+                        <div class="svg-vector-wrap">
+                            <i data-lucide="hand-coins" class="absolute -right-6 -bottom-6 w-48 h-48 text-white/10 -rotate-12"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-wrapper-outer-block">
+            <div class="bg-white rounded-[2rem] border border-gray-100 shadow-sm p-6 table-wrapper-block">
+                <div class="table-header-title-outer-box mb-6">
+                    <div class="table-header-title-box">
+                        <h3 class="text-lg font-black text-slate-800">Recent Financial Contributions</h3>
+                    </div>
+                </div>
+                <div class="scrolling-box-outer-container">
+                    <div class="overflow-x-auto scrolling-box">
+                        <div class="table-element-container">
+                            <table class="w-full text-left min-w-[500px] internal-data-table">
+                                <thead class="bg-gray-50 border-b border-gray-100 text-[10px] uppercase font-black text-gray-400">
+                                    <tr>
+                                        <th class="px-6 py-4"><div class="th-wrap">Philanthropist</div></th>
+                                        <th class="px-6 py-4"><div class="th-wrap">Allocation Domain</div></th>
+                                        <th class="px-6 py-4 text-right"><div class="th-wrap text-right">Magnitude</div></th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-100 text-sm font-medium text-slate-700">
+                                    <tr class="table-row-node">
+                                        <td class="px-6 py-4 font-bold text-slate-800"><div class="td-wrap">Adeline Vance</div></td>
+                                        <td class="px-6 py-4 text-gray-500"><div class="td-wrap">Clinical Diagnostics Facility</div></td>
+                                        <td class="px-6 py-4 text-right font-black text-emerald-600"><div class="td-wrap text-right">$1,500.00</div></td>
+                                    </tr>
+                                    <tr class="table-row-node">
+                                        <td class="px-6 py-4 font-bold text-slate-800"><div class="td-wrap">Jonathan Briggs</div></td>
+                                        <td class="px-6 py-4 text-gray-500"><div class="td-wrap">Dietary Logistics & Intake Nutrition</div></td>
+                                        <td class="px-6 py-4 text-right font-black text-emerald-600"><div class="td-wrap text-right">$750.00</div></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="page-settings" class="page-content hidden">
+        <div class="section-title-outer-container mb-8">
+            <div class="heading-box-container">
+                <div class="title-main-outer-box">
+                    <div class="title-main-box">
+                        <h2 class="text-3xl font-black text-slate-800">System Settings</h2>
+                    </div>
+                </div>
+                <div class="subtitle-desc-outer-box mt-1">
+                    <div class="subtitle-desc-box">
+                        <p class="text-sm text-gray-500 font-medium">Fine-tune application preferences, validation behaviors, and UI properties.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="settings-cards-grid-outer-frame">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 settings-cards-grid-layout">
+                <div class="component-preference-panel-outer-1">
+                    <div class="bg-white p-8 rounded-[2rem] border border-gray-100 shadow-sm component-preference-panel-card">
+                        <div class="panel-header-outer-box mb-6 border-b border-gray-50 pb-4">
+                            <div class="panel-header-box">
+                                <div class="flex items-center gap-3">
+                                    <div class="icon-div-outer-wrapper">
+                                        <div class="icon-div-wrapper w-8 h-8 rounded-lg bg-slate-50 flex items-center justify-center">
+                                            <div class="svg-wrap">
+                                                <i data-lucide="user-cog" class="w-4 h-4 text-slate-600"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="panel-title-text-wrap">
+                                        <h3 class="text-lg font-black text-slate-800">Administrative Identity</h3>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-inputs-outer-stack">
+                            <div class="form-inputs-stack space-y-4">
+                                <div class="input-element-group-outer-1">
+                                    <div class="input-element-group-wrapper">
+                                        <div class="label-wrapper mb-2">
+                                            <label class="block text-[10px] font-black uppercase tracking-wider text-gray-400">Display Identification Handle</label>
+                                        </div>
+                                        <div class="input-container-box">
+                                            <div class="input-inner-field-wrap">
+                                                <input type="text" value="Sarah Jenkins" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm font-bold text-slate-800 focus:outline-none focus:border-[#1E3A34]" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="input-element-group-outer-2">
+                                    <div class="input-element-group-wrapper">
+                                        <div class="label-wrapper mb-2">
+                                            <label class="block text-[10px] font-black uppercase tracking-wider text-gray-400">Contact System Routing Email</label>
+                                        </div>
+                                        <div class="input-container-box">
+                                            <div class="input-inner-field-wrap">
+                                                <input type="email" value="s.jenkins@rescueheart.org" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm font-bold text-slate-800 focus:outline-none focus:border-[#1E3A34]" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="component-preference-panel-outer-2">
+                    <div class="bg-white p-8 rounded-[2rem] border border-gray-100 shadow-sm component-preference-panel-card">
+                        <div class="panel-header-outer-box mb-6 border-b border-gray-50 pb-4">
+                            <div class="panel-header-box">
+                                <div class="flex items-center gap-3">
+                                    <div class="icon-div-outer-wrapper">
+                                        <div class="icon-div-wrapper w-8 h-8 rounded-lg bg-slate-50 flex items-center justify-center">
+                                            <div class="svg-wrap">
+                                                <i data-lucide="sliders" class="w-4 h-4 text-slate-600"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="panel-title-text-wrap">
+                                        <h3 class="text-lg font-black text-slate-800">Interface Infrastructure</h3>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="toggles-list-outer-stack">
+                            <div class="toggles-list-stack space-y-6">
+                                <div class="toggle-row-outer-item">
+                                    <div class="toggle-row-wrapper-item flex items-center justify-between gap-4">
+                                        <div class="toggle-meta-descriptive-outer-block">
+                                            <div class="toggle-meta-descriptive-block">
+                                                <div class="toggle-main-label-heading-outer">
+                                                    <div class="toggle-main-label-heading-box">
+                                                        <p class="text-sm font-black text-slate-800">Enable Mirror Layout System (RTL)</p>
+                                                    </div>
+                                                </div>
+                                                <div class="toggle-sub-label-desc-outer mt-0.5">
+                                                    <div class="toggle-sub-label-desc-box">
+                                                        <p class="text-xs text-gray-400 font-medium">Flips the dashboard application direction properties dynamically.</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="toggle-switch-action-outer flex-shrink-0">
+                                            <div class="switch-position-outer-container">
+                                                <div class="switch-position-container">
+                                                    <button id="rtl-toggle-switch" class="w-12 h-6 bg-gray-200 rounded-full relative transition-colors focus:outline-none">
+                                                        <div class="switch-nob-outer-wrapper">
+                                                            <div class="switch-nob w-5 h-5 bg-white rounded-full absolute top-0.5 left-0.5 shadow-sm transition-transform"></div>
+                                                        </div>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="save-controls-panel-outer-box border-t border-gray-50 pt-4">
+                                    <div class="save-controls-panel-box flex justify-end">
+                                        <div class="btn-wrap-outer">
+                                            <div class="btn-wrap">
+                                                <button class="bg-[#1E3A34] text-white px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider shadow-md shadow-[#1E3A34]/10 hover:opacity-90 transition-all">
+                                                    Save Preferences
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</main>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // 1. Sidebar Logic
+        const sidebar = document.getElementById('sidebar');
+        const menuBtn = document.getElementById('menu-btn');
+        const closeBtn = document.getElementById('close-menu');
+
+        menuBtn.addEventListener('click', () => {
+            sidebar.classList.remove('-translate-x-full');
+        });
+
+        closeBtn.addEventListener('click', () => {
+            sidebar.classList.add('-translate-x-full');
+        });
+
+        // 2. Page Navigation + AUTO-CLOSE FOR MOBILE (Image 2 Fix)
+        function showPage(pageId, element) {
+            // Update Page Visibility
+            document.querySelectorAll('.page-content').forEach(p => p.classList.remove('active'));
+            document.getElementById(`page-${pageId}`).classList.add('active');
+
+            // Update Sidebar Link Styles
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('sidebar-active');
+                link.classList.add('text-gray-500');
+            });
+            element.classList.add('sidebar-active');
+            element.classList.remove('text-gray-500');
+
+            // AUTO-CLOSE: If screen is small, hide the sidebar after clicking
+            if (window.innerWidth < 1024) {
+                sidebar.classList.add('-translate-x-full');
+            }
+        }
+
+        // 3. Search Bar Interaction
+        const searchContainer = document.getElementById('search-container');
+        const searchIcon = document.getElementById('search-icon');
+        searchIcon.addEventListener('click', () => {
+            searchContainer.classList.toggle('active');
+        });
+
+        // 4. Dark Mode Logic
+        const darkBtn = document.getElementById('dark-mode-toggle');
+        darkBtn.addEventListener('click', () => {
+            document.body.classList.toggle('dark');
+            const icon = darkBtn.querySelector('i');
+            if(document.body.classList.contains('dark')) {
+                icon.setAttribute('data-lucide', 'sun');
+            } else {
+                icon.setAttribute('data-lucide', 'moon');
+            }
+            lucide.createIcons();
+        });
+
+        // 5. RTL Logic
+        const rtlBtn = document.getElementById('rtl-toggle');
+        rtlBtn.addEventListener('click', () => {
+            const html = document.documentElement;
+            if (html.getAttribute('dir') === 'rtl') {
+                html.setAttribute('dir', 'ltr');
+                rtlBtn.innerText = 'RTL';
+            } else {
+                html.setAttribute('dir', 'rtl');
+                rtlBtn.innerText = 'LTR';
+            }
+        });
+    </script>
+</body>
+</html>
